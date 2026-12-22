@@ -1,0 +1,339 @@
+<mujoco model="MiniArm V3S • Studio 0.1">
+  <compiler angle="degree" meshdir="meshes" inertiafromgeom="false" />
+  <option integrator="implicitfast" timestep="0.002" gravity="0 0 -9.81" />
+  <statistic center="0 0 .118" extent=".62" />
+  <visual>
+    <global azimuth="110" elevation="-17" fovy="40" offwidth="1280" offheight="960" />
+    <headlight ambient=".5 .5 .54" diffuse=".61 .60 .6" specular=".14 .14 .14" />
+    <quality shadowsize="2048" offsamples="4" />
+    <map znear=".002" zfar="15" shadowscale="1.2" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".69 .78 .88" rgb2=".91 .94 .97" width="256" height="256" />
+    <texture type="2d" name="grid" builtin="checker" rgb1=".65 .71 .76" rgb2=".73 .78 .81" width="256" height="256" />
+    <material name="floor" texture="grid" texrepeat="16 16" texuniform="true" reflectance="0" specular=".1" />
+    <mesh name="base_ce3437" file="base_ce3437.stl" inertia="convex" />
+    <mesh name="base_f5f4ed" file="base_f5f4ed.stl" inertia="convex" />
+    <mesh name="base_142433" file="base_142433.stl" inertia="convex" />
+    <mesh name="base_cf9451" file="base_cf9451.stl" inertia="convex" />
+    <mesh name="base_b7c7d1" file="base_b7c7d1.stl" inertia="convex" />
+    <mesh name="turntable_ADAFB0" file="turntable_ADAFB0.stl" inertia="convex" />
+    <mesh name="base_DF282D" file="base_DF282D.stl" inertia="convex" />
+    <mesh name="base_F4F3EF" file="base_F4F3EF.stl" inertia="convex" />
+    <mesh name="base_535961" file="base_535961.stl" inertia="convex" />
+    <mesh name="base_ADAFB0" file="base_ADAFB0.stl" inertia="convex" />
+    <mesh name="turntable_535961" file="turntable_535961.stl" inertia="convex" />
+    <mesh name="turntable_DF282D" file="turntable_DF282D.stl" inertia="convex" />
+    <mesh name="turntable_F4F3EF" file="turntable_F4F3EF.stl" inertia="convex" />
+    <mesh name="input24_ADAFB0" file="input24_ADAFB0.stl" inertia="convex" />
+    <mesh name="upper_arm_ADAFB0" file="upper_arm_ADAFB0.stl" inertia="convex" />
+    <mesh name="upper_arm_535961" file="upper_arm_535961.stl" inertia="convex" />
+    <mesh name="input24_535961" file="input24_535961.stl" inertia="convex" />
+    <mesh name="elbow_pulley_ADAFB0" file="elbow_pulley_ADAFB0.stl" inertia="convex" />
+    <mesh name="upper_arm_DF282D" file="upper_arm_DF282D.stl" inertia="convex" />
+    <mesh name="upper_arm_F4F3EF" file="upper_arm_F4F3EF.stl" inertia="convex" />
+    <mesh name="elbow_pulley_535961" file="elbow_pulley_535961.stl" inertia="convex" />
+    <mesh name="forearm_ADAFB0" file="forearm_ADAFB0.stl" inertia="convex" />
+    <mesh name="forearm_535961" file="forearm_535961.stl" inertia="convex" />
+    <mesh name="forearm_DF282D" file="forearm_DF282D.stl" inertia="convex" />
+    <mesh name="wrist_ADAFB0" file="wrist_ADAFB0.stl" inertia="convex" />
+    <mesh name="forearm_F4F3EF" file="forearm_F4F3EF.stl" inertia="convex" />
+    <mesh name="wrist_535961" file="wrist_535961.stl" inertia="convex" />
+    <mesh name="wrist_F4F3EF" file="wrist_F4F3EF.stl" inertia="convex" />
+    <mesh name="wrist_DF282D" file="wrist_DF282D.stl" inertia="convex" />
+    <mesh name="tool_ADAFB0" file="tool_ADAFB0.stl" inertia="convex" />
+    <mesh name="tool_F4F3EF" file="tool_F4F3EF.stl" inertia="convex" />
+    <mesh name="jaw_A_ADAFB0" file="jaw_A_ADAFB0.stl" inertia="convex" />
+    <mesh name="tool_DF282D" file="tool_DF282D.stl" inertia="convex" />
+    <mesh name="tool_535961" file="tool_535961.stl" inertia="convex" />
+    <mesh name="jaw_A_DF282D" file="jaw_A_DF282D.stl" inertia="convex" />
+    <mesh name="jaw_B_DF282D" file="jaw_B_DF282D.stl" inertia="convex" />
+    <mesh name="jaw_A_F4F3EF" file="jaw_A_F4F3EF.stl" inertia="convex" />
+    <mesh name="jaw_B_F4F3EF" file="jaw_B_F4F3EF.stl" inertia="convex" />
+    <mesh name="jaw_A_535961" file="jaw_A_535961.stl" inertia="convex" />
+    <mesh name="jaw_B_535961" file="jaw_B_535961.stl" inertia="convex" />
+    <mesh name="base_283241" file="base_283241.stl" inertia="convex" />
+    <mesh name="base_9DAABA" file="base_9DAABA.stl" inertia="convex" />
+    <mesh name="base_647480" file="base_647480.stl" inertia="convex" />
+    <mesh name="base_097978" file="base_097978.stl" inertia="convex" />
+    <mesh name="base_21363E" file="base_21363E.stl" inertia="convex" />
+    <mesh name="base_E7B253" file="base_E7B253.stl" inertia="convex" />
+    <mesh name="base_136E9E" file="base_136E9E.stl" inertia="convex" />
+    <mesh name="base_262e3a" file="base_262e3a.stl" inertia="convex" />
+    <mesh name="base_0a131e" file="base_0a131e.stl" inertia="convex" />
+    <mesh name="base_151d26" file="base_151d26.stl" inertia="convex" />
+    <mesh name="turntable_e2ab49" file="turntable_e2ab49.stl" inertia="convex" />
+    <mesh name="base_a4b3c1" file="base_a4b3c1.stl" inertia="convex" />
+    <mesh name="base_0d7999" file="base_0d7999.stl" inertia="convex" />
+    <mesh name="base_f6f3e8" file="base_f6f3e8.stl" inertia="convex" />
+    <mesh name="base_dadfe2" file="base_dadfe2.stl" inertia="convex" />
+    <mesh name="base_e2ab49" file="base_e2ab49.stl" inertia="convex" />
+    <mesh name="base_EE3947" file="base_EE3947.stl" inertia="convex" />
+    <mesh name="base_263449" file="base_263449.stl" inertia="convex" />
+    <mesh name="base_ffb410" file="base_ffb410.stl" inertia="convex" />
+    <mesh name="turntable_262e3a" file="turntable_262e3a.stl" inertia="convex" />
+    <mesh name="turntable_0a131e" file="turntable_0a131e.stl" inertia="convex" />
+    <mesh name="turntable_151d26" file="turntable_151d26.stl" inertia="convex" />
+    <mesh name="input24_e2ab49" file="input24_e2ab49.stl" inertia="convex" />
+    <mesh name="turntable_a4b3c1" file="turntable_a4b3c1.stl" inertia="convex" />
+    <mesh name="turntable_0d7999" file="turntable_0d7999.stl" inertia="convex" />
+    <mesh name="turntable_f6f3e8" file="turntable_f6f3e8.stl" inertia="convex" />
+    <mesh name="turntable_dadfe2" file="turntable_dadfe2.stl" inertia="convex" />
+    <mesh name="turntable_EE3947" file="turntable_EE3947.stl" inertia="convex" />
+    <mesh name="turntable_263449" file="turntable_263449.stl" inertia="convex" />
+    <mesh name="turntable_ffb410" file="turntable_ffb410.stl" inertia="convex" />
+    <mesh name="upper_arm_262e3a" file="upper_arm_262e3a.stl" inertia="convex" />
+    <mesh name="upper_arm_0a131e" file="upper_arm_0a131e.stl" inertia="convex" />
+    <mesh name="upper_arm_151d26" file="upper_arm_151d26.stl" inertia="convex" />
+    <mesh name="elbow_pulley_e2ab49" file="elbow_pulley_e2ab49.stl" inertia="convex" />
+    <mesh name="upper_arm_a4b3c1" file="upper_arm_a4b3c1.stl" inertia="convex" />
+    <mesh name="upper_arm_0d7999" file="upper_arm_0d7999.stl" inertia="convex" />
+    <mesh name="upper_arm_f6f3e8" file="upper_arm_f6f3e8.stl" inertia="convex" />
+    <mesh name="upper_arm_dadfe2" file="upper_arm_dadfe2.stl" inertia="convex" />
+    <mesh name="upper_arm_e2ab49" file="upper_arm_e2ab49.stl" inertia="convex" />
+    <mesh name="upper_arm_EE3947" file="upper_arm_EE3947.stl" inertia="convex" />
+    <mesh name="upper_arm_263449" file="upper_arm_263449.stl" inertia="convex" />
+    <mesh name="upper_arm_ffb410" file="upper_arm_ffb410.stl" inertia="convex" />
+    <mesh name="forearm_262e3a" file="forearm_262e3a.stl" inertia="convex" />
+    <mesh name="forearm_0a131e" file="forearm_0a131e.stl" inertia="convex" />
+    <mesh name="wrist_151d26" file="wrist_151d26.stl" inertia="convex" />
+    <mesh name="wrist_e2ab49" file="wrist_e2ab49.stl" inertia="convex" />
+    <mesh name="forearm_a4b3c1" file="forearm_a4b3c1.stl" inertia="convex" />
+    <mesh name="forearm_151d26" file="forearm_151d26.stl" inertia="convex" />
+    <mesh name="forearm_0d7999" file="forearm_0d7999.stl" inertia="convex" />
+    <mesh name="forearm_f6f3e8" file="forearm_f6f3e8.stl" inertia="convex" />
+    <mesh name="forearm_dadfe2" file="forearm_dadfe2.stl" inertia="convex" />
+    <mesh name="forearm_e2ab49" file="forearm_e2ab49.stl" inertia="convex" />
+    <mesh name="forearm_EE3947" file="forearm_EE3947.stl" inertia="convex" />
+    <mesh name="forearm_263449" file="forearm_263449.stl" inertia="convex" />
+    <mesh name="forearm_ffb410" file="forearm_ffb410.stl" inertia="convex" />
+    <mesh name="wrist_262e3a" file="wrist_262e3a.stl" inertia="convex" />
+    <mesh name="wrist_0a131e" file="wrist_0a131e.stl" inertia="convex" />
+    <mesh name="tool_e2ab49" file="tool_e2ab49.stl" inertia="convex" />
+    <mesh name="wrist_a4b3c1" file="wrist_a4b3c1.stl" inertia="convex" />
+    <mesh name="wrist_0d7999" file="wrist_0d7999.stl" inertia="convex" />
+    <mesh name="wrist_f6f3e8" file="wrist_f6f3e8.stl" inertia="convex" />
+    <mesh name="wrist_dadfe2" file="wrist_dadfe2.stl" inertia="convex" />
+    <mesh name="wrist_EE3947" file="wrist_EE3947.stl" inertia="convex" />
+    <mesh name="wrist_263449" file="wrist_263449.stl" inertia="convex" />
+    <mesh name="wrist_ffb410" file="wrist_ffb410.stl" inertia="convex" />
+    <mesh name="tool_262e3a" file="tool_262e3a.stl" inertia="convex" />
+    <mesh name="tool_0a131e" file="tool_0a131e.stl" inertia="convex" />
+    <mesh name="tool_151d26" file="tool_151d26.stl" inertia="convex" />
+    <mesh name="jaw_A_e2ab49" file="jaw_A_e2ab49.stl" inertia="convex" />
+    <mesh name="tool_a4b3c1" file="tool_a4b3c1.stl" inertia="convex" />
+    <mesh name="tool_0d7999" file="tool_0d7999.stl" inertia="convex" />
+    <mesh name="tool_f6f3e8" file="tool_f6f3e8.stl" inertia="convex" />
+    <mesh name="tool_dadfe2" file="tool_dadfe2.stl" inertia="convex" />
+    <mesh name="tool_EE3947" file="tool_EE3947.stl" inertia="convex" />
+    <mesh name="tool_263449" file="tool_263449.stl" inertia="convex" />
+    <mesh name="tool_ffb410" file="tool_ffb410.stl" inertia="convex" />
+    <mesh name="base_c4a67f" file="base_c4a67f.stl" inertia="convex" />
+    <mesh name="base_ee503f" file="base_ee503f.stl" inertia="convex" />
+    <mesh name="base_dcbb8a" file="base_dcbb8a.stl" inertia="convex" />
+    <mesh name="base_283947" file="base_283947.stl" inertia="convex" />
+    <mesh name="base_087e7c" file="base_087e7c.stl" inertia="convex" />
+    <mesh name="base_819aad" file="base_819aad.stl" inertia="convex" />
+    <mesh name="base_246593" file="base_246593.stl" inertia="convex" />
+    <mesh name="base_583a31" file="base_583a31.stl" inertia="convex" />
+    <mesh name="base_f3a720" file="base_f3a720.stl" inertia="convex" />
+    <mesh name="base_ed9aae" file="base_ed9aae.stl" inertia="convex" />
+    <mesh name="base_bfc7d2" file="base_bfc7d2.stl" inertia="convex" />
+    <mesh name="base_8197a7" file="base_8197a7.stl" inertia="convex" />
+    <mesh name="base_e6c087" file="base_e6c087.stl" inertia="convex" />
+    <mesh name="base_9aafbc" file="base_9aafbc.stl" inertia="convex" />
+    <mesh name="base_3c5668" file="base_3c5668.stl" inertia="convex" />
+  </asset>
+  <worldbody>
+    <geom name="bench" type="plane" size="0 0 .02" material="floor" pos="0 0 -.1141" contype="0" conaffinity="0" />
+    <light pos=".1 -.55 .85" dir="-.12 .5 -.85" diffuse=".48 .48 .46" specular=".18 .18 .18" castshadow="true" />
+    <body name="base">
+      <body name="turntable" pos="0 0 0.057" gravcomp="1">
+        <inertial pos="-0.01172305 0 0.06321375" mass="0.31" diaginertia="0.0008839290337 0.001050764235 0.0009870952008" />
+        <joint name="J1" type="hinge" axis="0 0 1" damping="0.8" armature="0.004" limited="true" range="-125 125" />
+        <body name="upper_arm" pos="0 0 0.095" gravcomp="1">
+          <inertial pos="0.03828855 -0.0005 0.04863635" mass="0.31" diaginertia="0.001156659583 0.001310079752 0.0009867518358" />
+          <joint name="J2" type="hinge" axis="-0 -1 -0" damping="0.9" armature="0.004" limited="true" range="-45 45" />
+          <body name="forearm" pos="0.08810485475 0 0.1088004346" gravcomp="1">
+            <inertial pos="-0.04602895475 0.0085 0.0371651154" mass="0.19" diaginertia="0.0003705788595 0.0005590835037 0.0004450046443" />
+            <joint name="J3" type="hinge" axis="-0 -1 -0" damping="0.52" armature="0.002" limited="true" range="-35 15" />
+            <body name="wrist" pos="-0.09325751537 0 0.07551844693" gravcomp="1">
+              <inertial pos="-0.03610988937 0.001 -0.01618328153" mass="0.14" diaginertia="0.0001199956249 0.0001952361283 0.0002030138367" />
+              <joint name="J4" type="hinge" axis="-0 -1 -0" damping="0.25" armature="0.001" limited="true" range="-60 20" />
+              <body name="tool" pos="-0.07240170261 0 -0.03849666815" gravcomp="1">
+                <inertial pos="-0.02851788676 -0.002 -0.01661561338" mass="0.13" diaginertia="0.0001240036723 0.0001444534003 0.0001266163947" />
+                <joint name="J5" type="hinge" axis="-0.8829475929 0 -0.4694715628" damping="0.13" armature="0.0005" limited="true" range="-90 90" />
+                <body name="jaw_A" pos="-0.03922868188 -0.016 -0.04124452106" gravcomp="1">
+                  <inertial pos="-0.01554500487 1.734723476e-18 -0.01610639232" mass="0.014" diaginertia="3.815706726e-06 7.960573651e-06 6.841565629e-06" />
+                  <joint name="J6" type="hinge" axis="-0.4694715628 -0 0.8829475929" damping="0.025" armature="0.00015" limited="true" range="-13 12" />
+                  <geom type="mesh" mesh="jaw_A_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_A_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_A_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_A_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_A_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+                </body>
+                <body name="jaw_B" pos="-0.03922868188 0.016 -0.04124452106" gravcomp="1">
+                  <inertial pos="-0.01555440487 0 -0.01733099232" mass="0.014" diaginertia="3.556516905e-06 7.701751272e-06 6.8351789e-06" />
+                  <joint name="follower" type="hinge" axis="-0.4694715628 -0 0.8829475929" damping="0.006" armature="1e-05" />
+                  <geom type="mesh" mesh="jaw_B_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_B_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+                  <geom type="mesh" mesh="jaw_B_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+                </body>
+                <geom type="mesh" mesh="tool_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+                <geom type="mesh" mesh="tool_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+                <site name="TCP" pos="-0.08344563677000001 0.0 -0.07682221337999999" size=".002" rgba="0.02 .65 .68 .7" />
+              </body>
+              <geom type="mesh" mesh="wrist_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+              <geom type="mesh" mesh="wrist_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+            </body>
+            <geom type="mesh" mesh="forearm_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="forearm_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+          </body>
+          <body name="elbow_pulley" pos="0.05490796653 0 0.06780569173" gravcomp="1">
+            <inertial pos="3.347478436e-08 0.03355 8.266889439e-09" mass="0.012" diaginertia="1.736498723e-06 1.147377446e-06 1.736498723e-06" />
+            <joint name="input_J3" type="hinge" axis="-0 -1 -0" damping="0.002" armature="1e-05" />
+            <geom type="mesh" mesh="elbow_pulley_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="elbow_pulley_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+            <geom type="mesh" mesh="elbow_pulley_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+          </body>
+          <geom type="mesh" mesh="upper_arm_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="upper_arm_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+        </body>
+        <body name="input24" pos="-0.05844612108 0 0.095" gravcomp="1">
+          <inertial pos="2.1075e-08 -0.04405 0" mass="0.019" diaginertia="2.750078367e-06 1.817925067e-06 2.750078367e-06" />
+          <joint name="input_J2" type="hinge" axis="-0 -1 -0" damping="0.003" armature="1e-05" />
+          <geom type="mesh" mesh="input24_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="input24_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+          <geom type="mesh" mesh="input24_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+        </body>
+        <geom type="mesh" mesh="turntable_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+        <geom type="mesh" mesh="turntable_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+      </body>
+      <geom type="mesh" mesh="base_ce3437" rgba="0.8078 0.2039 0.2157 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_f5f4ed" rgba="0.9608 0.9569 0.9294 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_142433" rgba="0.0784 0.1412 0.2 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_cf9451" rgba="0.8118 0.5804 0.3176 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_b7c7d1" rgba="0.7176 0.7804 0.8196 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_DF282D" rgba="0.8745 0.1569 0.1765 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_F4F3EF" rgba="0.9569 0.9529 0.9373 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_535961" rgba="0.3255 0.349 0.3804 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_ADAFB0" rgba="0.6784 0.6863 0.6902 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_283241" rgba="0.1569 0.1961 0.2549 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_9DAABA" rgba="0.6157 0.6667 0.7294 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_647480" rgba="0.3922 0.4549 0.502 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_097978" rgba="0.0353 0.4745 0.4706 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_21363E" rgba="0.1294 0.2118 0.2431 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_E7B253" rgba="0.9059 0.698 0.3255 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_136E9E" rgba="0.0745 0.4314 0.6196 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_262e3a" rgba="0.149 0.1804 0.2275 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_0a131e" rgba="0.0392 0.0745 0.1176 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_151d26" rgba="0.0824 0.1137 0.149 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_a4b3c1" rgba="0.6431 0.702 0.7569 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_0d7999" rgba="0.051 0.4745 0.6 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_f6f3e8" rgba="0.9647 0.9529 0.9098 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_dadfe2" rgba="0.8549 0.8745 0.8863 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_e2ab49" rgba="0.8863 0.6706 0.2863 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_EE3947" rgba="0.9333 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_263449" rgba="0.149 0.2039 0.2863 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_ffb410" rgba="1.0 0.7059 0.0627 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_c4a67f" rgba="0.7686 0.651 0.498 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_ee503f" rgba="0.9333 0.3137 0.2471 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_dcbb8a" rgba="0.8627 0.7333 0.5412 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_283947" rgba="0.1569 0.2235 0.2784 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_087e7c" rgba="0.0314 0.4941 0.4863 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_819aad" rgba="0.5059 0.6039 0.6784 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_246593" rgba="0.1412 0.3961 0.5765 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_583a31" rgba="0.3451 0.2275 0.1922 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_f3a720" rgba="0.9529 0.6549 0.1255 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_ed9aae" rgba="0.9294 0.6039 0.6824 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_bfc7d2" rgba="0.749 0.7804 0.8235 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_8197a7" rgba="0.5059 0.5922 0.6549 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_e6c087" rgba="0.902 0.7529 0.5294 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_9aafbc" rgba="0.6039 0.6863 0.7373 1" mass="0" conaffinity="0" contype="0" />
+      <geom type="mesh" mesh="base_3c5668" rgba="0.2353 0.3373 0.4078 1" mass="0" conaffinity="0" contype="0" />
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="follower" joint2="J6" polycoef="0 -1 0 0 0" solref=".005 1" />
+    <joint joint1="input_J2" joint2="J2" polycoef="0 3 0 0 0" solref=".005 1" />
+    <joint joint1="input_J3" joint2="J3" polycoef="0 2 0 0 0" solref=".005 1" />
+  </equality>
+  <actuator>
+    <position name="01 Base" joint="J1" gear="57.2957795131" kp="0.008" ctrllimited="true" ctrlrange="-125 125" />
+    <position name="02 Shoulder" joint="J2" gear="57.2957795131" kp="0.011" ctrllimited="true" ctrlrange="-45 45" />
+    <position name="03 Elbow" joint="J3" gear="57.2957795131" kp="0.006" ctrllimited="true" ctrlrange="-35 15" />
+    <position name="04 Wrist" joint="J4" gear="57.2957795131" kp="0.003" ctrllimited="true" ctrlrange="-60 20" />
+    <position name="05 Roll" joint="J5" gear="57.2957795131" kp="0.0016" ctrllimited="true" ctrlrange="-90 90" />
+    <position name="06 Gripper" joint="J6" gear="57.2957795131" kp="0.00045" ctrllimited="true" ctrlrange="-13 12" />
+  </actuator>
+  <keyframe>
+    <key name="Home" ctrl="0 0 0 0 0 0" qpos="0 0 0 0 0 0 0 0 0" />
+    <key name="Reach" ctrl="20 12 12 -14 10 7" qpos="0.3490658504 0.2094395102 0.2094395102 -0.2443460953 0.1745329252 0.1221730476 -0.1221730476 0.4188790205 0.6283185307" />
+    <key name="Side" ctrl="-28 -16 7 -5 -15 -6" qpos="-0.4886921906 -0.2792526803 0.1221730476 -0.0872664626 -0.2617993878 -0.1047197551 0.1047197551 0.2443460953 -0.837758041" />
+  </keyframe>
+</mujoco>

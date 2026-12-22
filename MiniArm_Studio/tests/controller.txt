@@ -1,0 +1,2 @@
+monitor-only: no motion packets PASS
+calibration, packet checksums, pad-only motion, ownership, LB release, reset, limit, heartbeat, bad packets, temperature, B stop, disconnect PASS

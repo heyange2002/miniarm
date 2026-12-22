@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniArm Studio · V3S 运动控制台</title>
+<link rel="stylesheet" href="studio.css">
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#df403c"/><path d="M9 31H26M15 30L24 20 17 10 10 14M7 12l3 2 1 4" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/><g fill="white" stroke="#df403c" stroke-width="1.4"><circle cx="24" cy="20" r="4.8"/><circle cx="17" cy="10" r="4.1"/></g></svg><strong>MiniArm <span>Studio</span></strong><em>V3S</em></div>
+<div class="row actions"><button id="guide">使用说明</button><button id="connect" class="black">连接开发板</button><button id="stop" class="red"><i></i>停止 <small>ESC</small></button></div></header>
+<main>
+<div class="strip"><div class="row"><span class="chip" id="source">● &nbsp;本地仿真</span><span id="phase">就绪</span><span class="sep"></span><span id="bus">6 个虚拟关节</span><span id="padstate">手柄未接入</span></div>
+<div class="row"><span id="owner">仿真控制</span><button id="claim" hidden>申请控制</button><button id="unlock" hidden>复位停止</button></div></div>
+<div class="workspace">
+<div class="col"><section class="view" id="view">
+<div id="stage"></div>
+<div class="top"><div><div class="viewtitle"><b>数字孪生</b> <small id="modelInfo">V3S / 5 轴 + 夹爪</small></div><div id="dataSource">本地运动学 · 非实机反馈</div></div>
+<div class="row tools"><button id="orbit" title="恢复默认视角">复位视角</button><button id="front">正视</button><button id="over">俯视</button><button id="trail">轨迹</button><button id="full" aria-label="全屏" title="全屏">⛶</button></div></div>
+<div id="tip" hidden></div>
+<div class="coords"><b>TCP</b><span id="xyz">—</span><small>mm</small></div>
+<div class="bottomtools"><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button></div>
+<div class="axis"><svg viewBox="0 0 70 70" width="66" height="66" id="axis"></svg></div></section>
+<section class="inspect"><nav id="inspect"><button class="on">关节反馈</button><button>实时曲线</button><button id="logtab">事件日志</button><button id="dump">导出 CSV ↓</button></nav>
+<div class="body"><div class="iv"><table><thead><tr><th>关节</th><th>反馈角</th><th>目标角</th><th>原始值</th><th>电压</th><th>温度</th><th title="舵机原始电流寄存器">电流原码</th><th>状态</th></tr></thead><tbody id="records"></tbody></table></div>
+<div class="iv chart" hidden><div class="row"><select id="trace"></select><span class="mint">● 反馈</span><span>┄ 目标</span><small>近 15 秒 / °</small></div><canvas id="plot"></canvas></div>
+<div class="iv" hidden><div id="logs"></div></div></div></section></div>
+<section class="panel">
+<nav id="panes"><button class="on">关节控制</button><button>动作编程</button><button>手柄遥控</button><button>标定</button></nav>
+<div class="pane">
+<div class="row apart"><h2>关节点动</h2><select id="step"><option value=".5">步长 0.5°</option><option selected value="1">步长 1°</option><option value="5">步长 5°</option></select></div>
+<div id="joints"></div>
+<div class="row speed"><b>运行速度</b><input id="speed" type="range" min="10" max="100" step="5" value="70"><output id="pct">70%</output></div>
+<div class="grid"><button id="home">回参考位</button><button id="teach">＋ 记录姿态</button></div>
+<button class="accent wide" id="demo">▶　运行仿真示例</button><div class="hint" id="jogHint">拖动滑杆或点按 ± 调整目标。可将姿态追加到动作程序。</div>
+</div>
+<div class="pane" hidden>
+<div class="row apart"><h2>动作程序</h2><div class="row"><button id="blank">新建</button><button id="example">载入示例</button></div></div>
+<p>每行一条指令。MOVE 后依次填写 J1–J6 角度和时长（毫秒），WAIT 后填等待毫秒。# 开头为注释。</p>
+<textarea spellcheck="false" id="code" aria-label="动作程序"></textarea>
+<div id="linestate"></div>
+<div class="grid"><button id="add">＋ 记录当前姿态</button><button id="validate">检查程序</button><button id="import">导入程序</button><button id="save">保存到文件</button></div>
+<input type="file" id="file" accept=".txt,.arm" hidden>
+<div class="grid"><button id="run" class="accent">▶　运行程序</button><button id="cancel">终止运行</button></div>
+<p id="progTip">编程由中控台执行。程序执行前检查角度和最低时长，实际速度受限。实机运行需保持此窗口在前台。首次记录会替换未修改的内置示例。</p>
+</div>
+<div class="pane" hidden>
+<div class="row apart"><h2>蓝牙直连</h2><span id="padTag" class="chip">演练</span></div>
+<p id="gameHelp">手柄直接配对 ESP32。仿真中可用键盘演练，不代表手柄已连接。</p>
+<div class="padhero">
+<svg viewBox="0 0 340 172" id="gamepic"><g fill="#3c4a5a"><rect x="51" y="6" width="65" height="27" rx="11" id="gl"/><rect x="224" y="6" width="65" height="27" rx="11" id="gr"/></g>
+<path d="M62 18Q37 25 26 66L10 137Q5 164 34 164Q48 167 65 144L88 119H252L275 144Q292 167 306 164Q335 164 330 137L314 66Q303 25 278 18Q253 11 220 24H120Q87 11 62 18" fill="#253447" stroke="#172234" stroke-width="2"/>
+<g fill="#102030" stroke="#778694"><circle cx="79" cy="62" r="26"/><circle cx="208" cy="96" r="26"/></g><g fill="#647689" stroke="#8ea1ac" stroke-width="2"><circle id="ls" cx="79" cy="62" r="17"/><circle id="rs" cx="208" cy="96" r="17"/></g>
+<path d="M120 78h13v13h13v13h-13v13h-13v-13h-13V91h13Z" fill="#83909c"/>
+<g fill="#52667a"><circle cx="260" cy="40" r="10"/><circle cx="260" cy="80" r="10"/><circle cx="240" cy="60" r="10"/><circle id="gb" cx="280" cy="60" r="10" fill="#c14b4b"/></g>
+<g font-size="11" fill="white" text-anchor="middle"><text x="260" y="44">Y</text><text x="260" y="84">A</text><text x="240" y="64">X</text><text x="280" y="64">B</text><text x="83" y="17">LB</text><text x="257" y="17">RB</text></g>
+<circle cx="170" cy="49" r="7" fill="#46ccb5"/></svg>
+<div id="padInfo"></div></div>
+<div id="padLevels"></div>
+<div id="pairs" class="grid"><button id="pair">开放配对 60 秒</button><button id="bind">确认绑定</button><button id="unbind">清除绑定</button></div>
+<div id="padNote"></div>
+</div>
+<div class="pane" hidden>
+<div class="row apart"><h2>关节标定</h2><button id="capture">采集零位</button></div>
+<p>手动支撑并确认机械参考位。下表设置舵机零位原码、方向和关节软限位。J2 按 3∶1，J3 按 2∶1 换算。</p>
+<div id="calgrid"></div>
+<div class="grid"><button id="readCfg">读取当前配置</button><button id="calSave">导出标定</button></div><button id="apply" class="accent wide">应用仿真标定</button>
+<p id="calNote"></p><p>写入板端仅保存到 ESP32 的 NVS。不会修改舵机 ID、内部中点或 EEPROM。实机首次试动请先限制到 ±2°。</p>
+</div></section></div>
+<footer><span>MiniArm Studio · 0.1.0</span><span>软件停止只停止发送新轨迹，不能替代硬件急停。试机时支撑臂身，保持断电开关可及。</span></footer>
+</main>
+<dialog id="help"><div class="row apart"><h2>开始使用</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<h3>01　先在本地仿真</h3><p>拖动画面旋转，右键拖动平移，滚轮缩放。仿真示例按关节角插补，未检查碰撞与负载。TCP 是按 V3S 定义的工具参考点。</p>
+<h3>02　连接 ESP32</h3><p>先刷入项目内的监看固件。使用桌面 Chrome 或 Edge，通过 USB 串口连接。USB 与 5V 引脚不可同时给主板供电，插拔和刷写前先支撑臂身并切断动力。打开串口可能重启开发板。</p>
+<h3>03　验证反馈与手柄</h3><p>确认 1–6 号位置舵机与方向，支撑关节后标定。手柄页开放配对并绑定，观察各通道后再启用运动版。只读版不会发送位置命令。</p>
+<h3>04　独立遥控</h3><p>运动版上电后保持摇杆居中，按住 LB + RB 1.5 秒，松开两键，单独按住 LB 才能移动。B 锁停，双菜单键按 2 秒退回待机。以反馈中的逻辑键为准。</p>
+<p>界面只在收到六轴有效反馈及已标定时更新实机姿态。没有位置传感器的连杆和夹指由传动关系推算。</p></dialog>
+<div id="toast" hidden></div>
+<script src="three.min.js"></script><script src="rig.js"></script><script src="twin.js"></script><script src="studio.js"></script>
+</body></html>
