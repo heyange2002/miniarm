@@ -1,0 +1,3 @@
+numpy>=1.26
+mujoco==3.3.7
+python-fcl==0.7.0.11

@@ -3,7 +3,7 @@ const names=['底座回转','肩部','肘部','腕俯仰','腕旋转','夹爪'],
 const texts={BOOT:'主控已启动',IDLE:'待机',PC:'中控台控制',PAD:'手柄控制',STOP:'停止锁定',PC_STOP:'中控台停止',PAD_STOP:'手柄停止',PAD_LOST:'手柄断开',PAD_TIMEOUT:'手柄报告超时',TIMEOUT:'控制心跳超时',READ_ONLY:'监看固件，禁止运动',REJECTED:'指令未执行，检查总线或模式',BAD_CAL:'标定值不合规',NVS_FAIL:'板端存储失败',CAL_OK:'标定已保存至 ESP32',CAL_REQUIRED:'尚未标定',BAD_GOAL:'目标越界',FOLLOW:'跟随误差过大',MODE_TORQUE:'位置模式或扭矩状态异常',BUS_LOST:'舵机反馈不完整',TEMP:'舵机温度超限',VOLTAGE:'电压超限',LIMIT:'当前关节角超出限位',SERVO_ERROR:'舵机状态报警',BUSY:'需先释放控制或关闭配对',PAIR_OPEN:'已开放配对 60 秒',PAIR_END:'配对窗口关闭',VERIFY_PAD:'请核对手柄地址和输入',BOUND_ONLINE:'已绑定手柄上线',PAD_OFFLINE:'手柄离线',BOUND:'手柄已绑定至开发板',UNBOUND:'已清除手柄绑定',NO_OWNER:'未持有控制权',PONG:'主控应答'};
 const defaultCfg=()=>({z:Z().fill(2048),dir:Z().fill(1),lo:baseLo.slice(),hi:baseHi.slice()});
 let simCfg=defaultCfg(),cfg=simCfg,q=Z(),target=Z(),cmd=Z(),logs=[],history=[],activeTab=0,sub=0,job=null,runManual=false,sim=true,locked=false,pending=0,grant=false,rx=null,port=null,reader=null,writer=null,closing=false,tRx=-1e5,connectedAt=0,held=new Set(),lastLine='',toastId,activeProg=false,stale=false,lastRaw=null,editDirty=false;
-const ready=()=>!sim&&!!rx&&now()-tRx<600,poseGood=()=>sim||ready()&&rx.cal&&rx.ok.every(Boolean),can=()=>!locked&&(sim||ready()&&grant&&rx.mode==='PC'&&poseGood()&&rx.block==='NONE');
+const ready=()=>!sim&&!!rx&&now()-tRx<600,poseGood=()=>sim||ready()&&rx.cal&&rx.ok.every(Boolean),can=()=>!locked&&!connecting&&(sim||ready()&&grant&&rx.mode==='PC'&&poseGood()&&rx.block==='NONE');
 function say(s,bad=false,flash=true){const stamp=new Date().toLocaleTimeString('zh-CN',{hour12:false});logs.unshift({stamp,s,bad});if(logs.length>500)logs.pop();if(sub===2)drawLogs();if(flash){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3100)}}
 function drawLogs(){let a=$('logs');a.replaceChildren();for(let {stamp,s,bad} of logs.slice(0,130)){let d=document.createElement('div'),t=document.createElement('time');t.textContent=stamp;d.append(t,document.createTextNode(s));if(bad)d.className='bad';a.append(d)}}
 function file(n,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -50,11 +50,35 @@ $('apply').onclick=()=>{try{
  if(job||runManual||locked||(!sim&&(!ready()||!rx.ok.every(Boolean)||rx.mode!=='IDLE')))throw Error('停止运动并进入待机后再标定');
  let v=draft(),a=rawNow().map((x,j)=>round((x-v.z[j])*v.dir[j]*360/(4096*rat[j])));
  if(a.some((x,j)=>x<v.lo[j]||x>v.hi[j]))throw Error('按新标定换算的当前姿态越界');
- if(sim){q=a;cfg=simCfg=v;target=q.slice();cmd=q.slice();editDirty=false;history=[];twin.clear();say('仿真标定已应用，未写入硬件')}
+ if(sim){q=a;cfg=simCfg=v;target=q.slice();cmd=q.slice();editDirty=false;history=[];replay=null;twin.clear();say('仿真标定已应用，未写入硬件')}
  else if(confirm('已支撑臂身、确认零位、方向及安全范围？将写入 ESP32 持久配置。'))send('CAL '+v.z.flatMap((z,i)=>[z,v.dir[i],Math.round(v.lo[i]*10),Math.round(v.hi[i]*10)]).join(' '))
  }catch(e){say(e.message,true)}};
-$('calSave').onclick=()=>{try{file('MiniArm-calibration.json',JSON.stringify({model:'V3S',source:sim?'virtual':'draft',...draft()},null,2))}catch(e){say(e.message,true)}};
-const sample="# 展示回转、肩肘联动、腕部和夹爪\nMOVE  18  10 -18 -12  12  0   2000\nMOVE  18  10 -18 -12  12 -7   1450\nWAIT  400\nMOVE -18   3 -12  -4 -10 -7   2800\nMOVE -18   3 -12  -4 -10  0   1450\nMOVE   0   0   0   0   0  0   1800\n";
+$('calSave').onclick=()=>{try{file('MiniArm-calibration.json',JSON.stringify({model,source:sim?'virtual':'draft',...draft()},null,2))}catch(e){say(e.message,true)}};
+const examples={
+ V3S:"# 展示回转、肩肘联动、腕部和夹爪\nMOVE  18  10 -18 -12  12  0   2000\nMOVE  18  10 -18 -12  12 -7   1450\nWAIT  400\nMOVE -18   3 -12  -4 -10 -7   2800\nMOVE -18   3 -12  -4 -10  0   1450\nMOVE   0   0   0   0   0  0   1800\n",
+ V4:"# V4 桌面取放姿态 · 关节插补\nMOVE 0 16 -19.9 -8 0 8 2600\nMOVE 0 24.5 -22.6 -13.9 0 8 2000\nMOVE 0 24.5 -22.6 -13.9 0 -0.9 1600\nWAIT 500\nMOVE 0 16 -19.9 -8 0 -0.9 2000\n"
+};
+let model='V4',sample=examples.V4,replay=null,connecting=false;
+const drafts={};
+function selectModel(next){
+ if(next===model)return;
+ drafts[model]={program:$('code').value,config:simCfg,calibration:Z().map((_,i)=>inputs(i).map(e=>e.value)),editDirty};
+ model=next;
+ $('model').value=model;
+ const saved=drafts[model];
+ sample=examples[model];
+ $('code').value=saved?.program??sample;
+ cfg=simCfg=saved?.config??defaultCfg();
+ readCfg();
+ if(saved?.editDirty){
+  saved.calibration.forEach((row,i)=>inputs(i).forEach((e,j)=>e.value=row[j]));
+  editDirty=true;
+ }
+ q=Z();history=[];replay=null;resetTask();
+ twin.select(model);
+ validate();paint();
+}
+$('model').onchange=()=>selectModel($('model').value);
 $('code').value=sample;
 function parse(s,start){
  let arr=[],p=start.slice(),total=0;
@@ -81,8 +105,20 @@ $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.t
 $('save').onclick=()=>file('MiniArm-motion.arm',$('code').value);
 function teach(){if(!poseGood()||job)return;let t=$('code');if(t.value===sample)t.value='';t.value=(t.value.trimEnd()?t.value.trimEnd()+'\n':'')+'MOVE '+q.map(round).join(' ')+'  2000\n';tab(1);t.scrollTop=t.scrollHeight;validate();say('已追加当前反馈姿态')}
 $('teach').onclick=$('add').onclick=teach;
+function playbackPose(frame){
+ return [0,...frame.q.slice(0,3),0,frame.q[3]];
+}
 function start(demo=false){
  if(!can()||job||runManual)return;
+ if(demo&&sim&&model==='V4'){
+  if(v4.frames.some(f=>playbackPose(f).some((a,i)=>a<cfg.lo[i]||a>cfg.hi[i])))
+   return say('抓取轨迹超出当前仿真限位',true);
+  twin.clear();history=[];
+  job={replay:true,ms:0};
+  replay=v4.frames[0];
+  q=playbackPose(replay);cmd=q.slice();target=q.slice();
+  say('开始 V4 桌面抓取回放',false,false);paint();return;
+ }
  let v;try{v=demo?parse(sample,q):validate()}catch(e){say(e.message,true);return}
  if(!v)return;if(!sim&&(demo||!confirm('这将驱动真实关节。已确认路径、无障碍并备好物理断电开关？')))return;
  target=cmd=q.slice();target=target.slice();job={arr:v.arr,idx:0,ms:0,base:q.slice(),settle:0};say('开始'+(demo?'仿真示例':'动作程序')+' · '+v.arr.length+' 步',false,false);paint()
@@ -109,7 +145,16 @@ function step(t){
    keys.forEach((pair,i)=>target[i]=clamp(target[i]+(Number(held.has(pair[1]))-Number(held.has(pair[0])))*vel[i]*.5*dt/1000,cfg.lo[i],cfg.hi[i]));runManual=true
   }
   let ds=dt*stepSpeed();
-  if(job){
+  if(job?.replay){
+   job.ms+=Math.max(0,gap)*stepSpeed();
+   const index=Math.min(Math.floor(job.ms/20),v4.frames.length-1);
+   replay=v4.frames[index];
+   q=playbackPose(replay);target=q.slice();cmd=q.slice();
+   if(index===v4.frames.length-1){
+    job=null;$('linestate').textContent='抓取回放完成';say('抓取回放完成 · 离桌 '+replay.gap.toFixed(2)+' mm');
+   }
+  }else if(job){
+   replay=null;
    let s=job.arr[job.idx];job.ms+=ds;
    target=s.p.map((a,i)=>job.base[i]+(a-job.base[i])*Math.min(job.ms/s.ms,1));
    if(job.ms>=s.ms){
@@ -119,12 +164,13 @@ function step(t){
     }else if((job.settle+=dt)>3200){stop();say('关节未到位，程序停止',true)}
    }
   }
+  if(runManual)replay=null;
   cmd=cmd.map((a,i)=>a+clamp(target[i]-a,-vel[i]*ds/1000,vel[i]*ds/1000));
   if(sim)q=cmd.slice();
   if(runManual&&cmd.every((a,i)=>Math.abs(a-target[i])<.01)&&q.every((a,i)=>Math.abs(a-target[i])<.6))runManual=false;
   if(!sim&&t-lastSend>=60){lastSend=t;send('G '+cmd.map(a=>Math.round(a*10)).join(' '))}
  }
- twin.frame(q);
+ twin.frame(q,replay);
  if(t-lastRefresh>100){lastRefresh=t;if(poseGood()){history.push({t,q:q.slice(),target:shown().slice(),stamp:new Date().toISOString(),extra:sim?[...rawNow(),...Array(18).fill(''),'SIM']:[...rx.raw,...rx.u.map(x=>x/10),...rx.t,...rx.i,rx.mode]});if(history.length>2000)history.shift()}paint()}
  requestAnimationFrame(step)
 }
@@ -162,17 +208,19 @@ function packet(s){
 async function openBoard(){
  if(!navigator.serial)return say('当前浏览器不支持 Web Serial，请用桌面版 Chrome 或 Edge',true);
  if(job||runManual||locked)return say('先结束仿真运动并复位',true);
- if(!confirm('打开串口可能使 ESP32 重启。请先切断舵机动力并支撑臂身。USB 与主板外部 5V 供电已互斥？'))return;
+ if(connecting||!confirm('连接后使用 V3S 模型。打开串口可能使 ESP32 重启。请先切断舵机动力并支撑臂身。USB 与主板外部 5V 供电已互斥？'))return;
+ connecting=true;paint();
  let p;
  try{
   p=await navigator.serial.requestPort();await p.open({baudRate:115200,bufferSize:8192});
+  connecting=false;selectModel('V3S');
   port=p;writer=p.writable.getWriter();reader=p.readable.getReader();sim=false;grant=false;locked=false;pending=0;rx=null;gotConfig=editDirty=false;stale=false;history=[];resetTask();cfg=defaultCfg();readCfg();twin.clear();connectedAt=now();paint();say('串口已打开，等待 MiniArm 协议 v1',false,false);
   let buf='';while(!closing&&port===p){
    let {value,done}=await reader.read();if(done)break;buf+=decoder.decode(value,{stream:true});let lines=buf.split('\n');buf=lines.pop();if(buf.length>2048)buf='';
    for(let l of lines)if(l.length<2048&&!closing)packet(l.trim())
   }
  }catch(e){if(!port){if(e.name!=='NotFoundError')say('串口无法打开 · '+e.message,true)}else if(!closing)say(e.message,true)}
- finally{if(port===p&&p&&!closing)lost()}
+ finally{connecting=false;if(port===p&&p&&!closing)lost();paint()}
 }
 async function closeBoard(){
  if(closing)return;
@@ -208,9 +256,11 @@ function plot(){
 }
 function paint(){
  let r=ready(),good=poseGood(),t=shown(),disabled=!can()||!!job,wait=!sim&&!r,live=!sim&&r;
- $('connect').textContent=sim?'连接开发板':'断开串口';
+ $('model').disabled=!sim||connecting||!!job||runManual;
+ $('connect').disabled=connecting;
+ $('connect').textContent=sim?(model==='V4'?'连接 V3S 开发板':'连接开发板'):'断开串口';
  $('source').className='chip'+(!sim?' warn':'');$('source').textContent=sim?'●　 本地仿真':r?'●　 ESP32 实机':'●　 无遥测';
- $('phase').textContent=wait?rx?'反馈中断':now()-connectedAt>4000?'无应答 · 检查固件':'等待主控':locked?'已停止':job?'运行 '+(job.idx+1)+' / '+job.arr.length:runManual?'运动中':sim?'就绪':texts[rx.mode];
+ $('phase').textContent=wait?rx?'反馈中断':now()-connectedAt>4000?'无应答 · 检查固件':'等待主控':locked?'已停止':job?.replay?'抓取回放 '+replay.t.toFixed(1)+' s':job?'运行 '+(job.idx+1)+' / '+job.arr.length:runManual?'运动中':sim?'就绪':texts[rx.mode];
  $('bus').textContent=sim?'6 个虚拟关节':r?rx.ok.filter(Boolean).length+'/6 在线 · 帧 '+rx.seq:'—';
  $('padstate').textContent=sim?'手柄演练可用':!r?'':rx.pad===2?'已绑定手柄在线':rx.pad?'手柄待绑定':'手柄离线';
  $('owner').textContent=sim?'仿真控制':r?(rx.motion?'运动固件':'只读固件'):'';
@@ -224,9 +274,15 @@ function paint(){
  $('jogHint').textContent=sim?'拖动滑杆或点按 ± 调整目标。可将姿态追加到动作程序。':!r?'等待真实反馈，未连接时不能控制。':!rx.motion?'当前为只读固件，可监看、标定、配对。':grant?'正在控制实机，切出窗口触发停止。':'手柄和中控台互斥，待机时可申请控制。';
  sliders();
  $('speed').disabled=!can();$('home').disabled=disabled;$('teach').disabled=$('add').disabled=!good||!!job;
- $('demo').textContent=job?'■　终止运行':'▶　运行仿真示例';$('demo').hidden=!sim;$('demo').disabled=locked||runManual;
+ if(model==='V4'){
+  const row=v4.scan[Math.round((q[1]+45)*4)];
+  $('dataSource').textContent='J2 最小间隙 '+Math.min(...row.slice(1)).toFixed(2)+' mm · 桌面 Z = 0';
+  $('jogHint').textContent=replay?'方块离桌 '+replay.gap.toFixed(2)+' mm · 指尖离桌 '+replay.tip.toFixed(2)+' mm · '+(replay.contacts.every(Boolean)?'双侧接触':'未夹紧'):'方块中心距底座外沿 200 mm。播放抓取可查看夹指接触和提升高度。';
+ }
+ $('demo').textContent=job?'■　终止运行':model==='V4'?'▶　播放桌面抓取':'▶　运行仿真示例';$('demo').hidden=!sim;$('demo').disabled=locked||runManual||connecting;
  $('blank').disabled=$('code').disabled=$('import').disabled=$('example').disabled=!!job;$('run').disabled=disabled||runManual;$('cancel').disabled=!job;
- if(job){$('linestate').className='mint';$('linestate').textContent='执行第 '+job.arr[job.idx].line+' 行　·　'+(job.idx+1)+' / '+job.arr.length}
+ if(job?.replay)$('linestate').textContent='V4 桌面抓取回放中';
+ else if(job){$('linestate').className='mint';$('linestate').textContent='执行第 '+job.arr[job.idx].line+' 行　·　'+(job.idx+1)+' / '+job.arr.length}
  if(activeTab===2){
   let a=sim?keys.map(k=>512*(Number(held.has(k[1]))-Number(held.has(k[0])))):r?rx.axis:Z();
   $('ls').setAttribute('transform','translate('+a[0]/50+' '+(-a[1]/50)+')');$('rs').setAttribute('transform','translate('+a[3]/50+' '+(-a[2]/50)+')');
