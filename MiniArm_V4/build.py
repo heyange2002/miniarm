@@ -2,6 +2,7 @@
 import base64
 import gzip
 import json
+import sys
 from collections import defaultdict
 
 import mujoco as mj
@@ -10,6 +11,9 @@ import numpy as np
 from clearance import sweep
 from geometry import ROOT, UPPER, FORE, SHOULDER, TARGET, part, scene
 from grasp import OPEN, run
+
+sys.path.insert(0, str(ROOT.parent / 'MiniArm_Studio' / 'simulation'))
+from fence import require_path
 
 
 def encode(array, dtype):
@@ -60,6 +64,11 @@ def verify():
     assert bound > 0
     print("Conservative clearance bound between samples (mm)", bound)
     frames = run()
+    previous = [0.] * 6
+    for frame in frames:
+        current = [0., *frame['q'][:3], 0., frame['q'][3]]
+        require_path(previous, current, v4=True)
+        previous = current
     # Control: the same lift with an open jaw must leave the block on the table.
     control = run(close=OPEN)
     assert all(f["onTable"] and not any(f["contacts"]) for f in control)

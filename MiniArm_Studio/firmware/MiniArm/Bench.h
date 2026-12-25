@@ -3,6 +3,7 @@
 #include <Bluepad32.h>
 #include <Preferences.h>
 #include "Logic.h"
+#include "Fence.h"
 // Factory profile never sends servo writes. Enable only after the documented bench gates.
 #ifndef MA_MOTION
 #define MA_MOTION 0
@@ -23,6 +24,17 @@ const char* state[]={"IDLE","PC","PAD","STOP"};
 void event(const char* s){Serial.printf("!%s\n",s);}
 bool activeRun(){return owner==PC||owner==PAD;}
 bool allOk(){for(bool b:ok)if(!b)return false;return true;}
+template<typename T> fence::Pose poseOf(const T* a){
+ return {a[1]*.1f,a[2]*.1f,a[3]*.1f,a[4]*.1f,a[0]*.1f,a[5]*.1f};
+}
+const char* fenceError(fence::Hit hit){
+ switch(hit){
+  case fence::Clear:return nullptr;
+  case fence::Floor:return "FENCE_FLOOR";
+  case fence::Body:return "FENCE_BODY";
+  default:return "FENCE_INVALID";
+ }
+}
 void halt(const char* why){
  // Never disable torque on a gravity-loaded arm. No more trajectory samples.
  if(owner!=STOPPED){owner=STOPPED;faultMsg=why;event(why);}
@@ -56,7 +68,7 @@ bool sample(int j){
  if(cal)q[j]=decode(cfg,j,ticks[j]);
  return true;
 }
-const char* problem(){
+const char* feedbackError(){
  if(!allOk())return "BUS_LOST";
  if(!cal)return "CAL_REQUIRED";
  for(int i=0;i<6;i++){
@@ -67,6 +79,31 @@ const char* problem(){
  }
  if(!inside(cfg,q))return "LIMIT";
  return nullptr;
+}
+const char* problem(){
+ if(const char* error=feedbackError())return error;
+ return fenceError(fence::path(poseOf(q),poseOf(q),false));
+}
+// Schedule a single position hold after a fresh, healthy six-axis sample.
+// Never synthesize positions from stale or missing encoder feedback.
+bool holdPending=false;
+void brake(const char* reason){
+ if(MA_MOTION&&activeRun())holdPending=true;
+ halt(reason);
+}
+void holdPosition(){
+ holdPending=false;
+ if(!MA_MOTION||owner!=STOPPED||feedbackError())return;
+ for(int i=0;i<N;i++)cmd[i]=padPos[i]=goal[i]=q[i];
+ uint8_t packet[56];
+ goals(packet,cfg,cmd);
+ for(int i=0;i<N;i++){
+  packet[9+i*8]=ticks[i]&255;
+  packet[10+i*8]=ticks[i]>>8;
+ }
+ packet[55]=check(packet+2,53);
+ Serial2.write(packet,56);
+ Serial2.flush();
 }
 bool armRun(Mode m){
  if(!MA_MOTION){event("READ_ONLY");return false;}
@@ -84,10 +121,10 @@ void pollPad(){
  stick[0]=pad->axisX();stick[1]=-pad->axisY();stick[2]=-pad->axisRY();stick[3]=pad->axisRX();
  int dp=pad->dpad();stick[4]=(((dp&4)!=0)-((dp&8)!=0))*512;stick[5]=(((dp&1)!=0)-((dp&2)!=0))*512;
  lb=pad->l1();rb=pad->r1();stopKey=pad->b();if(!paired)return;
- if(stopKey){halt("PAD_STOP");return;}
+ if(stopKey){brake("PAD_STOP");return;}
  bool neutral=true;for(int v:stick)if(dz(v)!=0)neutral=false;
  if(owner==STOPPED){
-  if(neutral&&!lb&&!rb&&pad->miscStart()&&pad->miscSelect()){if(!rest)rest=now;if(now-rest>2000)standby();}else rest=0;
+  if(!holdPending&&(strncmp(faultMsg,"FENCE_",6)||!problem())&&neutral&&!lb&&!rb&&pad->miscStart()&&pad->miscSelect()){if(!rest)rest=now;if(now-rest>2000)standby();}else rest=0;
   return;
  }
  if(owner==IDLE&&neutral&&lb&&rb&&!windowEnd){if(!combo)combo=now;if(now-combo>=1500){combo=0;armRun(PAD);}}else combo=0;
@@ -98,8 +135,11 @@ void pollPad(){
  }
 }
 void serialCmd(char* s){
- if(!strcmp(s,"STOP")){halt("PC_STOP");return;}
- if(!strcmp(s,"RESET")&&owner==STOPPED&&!stopKey&&!lb&&!rb){standby();return;}
+ if(!strcmp(s,"STOP")){brake("PC_STOP");return;}
+ if(!strcmp(s,"RESET")&&owner==STOPPED&&!holdPending&&!stopKey&&!lb&&!rb){
+  if(strncmp(faultMsg,"FENCE_",6)||!problem())standby();
+  return;
+ }
  if(!strcmp(s,"RELEASE")&&owner==PC){standby();return;}
  if(!strcmp(s,"CLAIM")){if(!lb&&!rb&&!combo)armRun(PC);else event("BUSY");return;}
  if(!strcmp(s,"PING")){event("PONG");return;}
@@ -108,6 +148,7 @@ void serialCmd(char* s){
   if(owner!=PC){event("NO_OWNER");return;}
   int v[6];char tail;
   if(sscanf(s+2,"%d %d %d %d %d %d %c",v,v+1,v+2,v+3,v+4,v+5,&tail)!=6||!inside(cfg,v)){halt("BAD_GOAL");return;}
+  if(const char* e=fenceError(fence::path(poseOf(cmd),poseOf(v),false))){brake(e);return;}
   memcpy(goal,v,sizeof(goal));lastPc=millis();return;
  }
  if(owner!=IDLE){event("BUSY");return;}
@@ -123,8 +164,13 @@ void serialCmd(char* s){
    for(int f=0;f<4;f++){char* n;long x=strtol(p,&n,10);if(n==p||x< -4096||x>4096){event("BAD_CAL");return;}*dst[f]=x;p=n;}
   }
   if(*p||!valid(c)){event("BAD_CAL");return;}
+  int mapped[N];
+  for(int i=0;i<N;i++)mapped[i]=decode(c,i,ticks[i]);
+  if(!inside(c,mapped)||fence::path(poseOf(mapped),poseOf(mapped),false)!=fence::Clear){
+   event("BAD_CAL");return;
+  }
   if(prefs.putBytes("cfg",&c,sizeof(c))!=sizeof(c)){event("NVS_FAIL");return;}
-  cfg=c;cal=true;event("CAL_OK");return;
+  memcpy(q,mapped,sizeof(q));cfg=c;cal=true;event("CAL_OK");return;
  }
  event("REJECTED");
 }
@@ -138,6 +184,7 @@ template<typename T> void pack(const char* k,const T* a){Serial.printf(",\"%s\":
 void report(){
  const char* why=problem();auto now=millis();
  Serial.printf("{\"v\":1,\"seq\":%lu,\"ms\":%lu,\"mode\":\"%s\",\"alarm\":\"%s\",\"block\":\"%s\",\"motion\":%d,\"cal\":%d,\"pad\":%d,\"pair\":%d,\"lb\":%d,\"rb\":%d,\"b\":%d,\"live\":%d,\"addr\":\"%02X:%02X:%02X:%02X:%02X:%02X\"",++seq,now,state[owner],faultMsg,why?why:"NONE",MA_MOTION,cal,!pad?0:paired?2:1,windowEnd?1:0,lb,rb,edge,addr[0],addr[1],addr[2],addr[3],addr[4],addr[5]);
+ Serial.printf(",\"fence\":1");
  pack("ok",ok);pack("raw",ticks);pack("q",q);pack("target",goal);pack("t",tempC);pack("u",volts);pack("i",currentRaw);pack("err",err);pack("torque",torque);pack("sm",stype);pack("axis",stick);
  if(cal){pack("z",cfg.zero);pack("dir",cfg.sign);pack("lo",cfg.lower);pack("hi",cfg.upper);}
  Serial.println("}");
@@ -158,7 +205,7 @@ void benchLoop(){
   float dt=fminf(.04f,(now-lastStep)*.001f);lastStep=now;
   for(int i=0;i<6;i++)ok[i]=sample(i);
   if(activeRun()){
-   if(const char* e=problem())halt(e);
+   if(const char* e=problem())brake(e);
    if(timeout(owner,millis(),lastPc,lastPad))halt("TIMEOUT");
   }
   if(owner==PAD){
@@ -169,8 +216,31 @@ void benchLoop(){
   }
   if(activeRun()){
    for(int j=0;j<6;j++)if(fabsf(cmd[j]-q[j])>(j==5?26:55))halt("FOLLOW");
-   if(MA_MOTION&&activeRun()){slew(cfg,cmd,goal,dt);uint8_t p[56];goals(p,cfg,cmd);Serial2.write(p,56);Serial2.flush();}
+   if(MA_MOTION&&activeRun()){
+    float next[N];
+    memcpy(next,cmd,sizeof(next));
+    slew(cfg,next,goal,dt);
+    int actual[N];
+    for(int i=0;i<N;i++)actual[i]=decode(cfg,i,encode(cfg,i,lroundf(next[i])));
+    const char* risk=fenceError(fence::path(poseOf(q),poseOf(actual),false,true));
+    if(!risk){
+     // Reserve 150 ms of continued travel, including direct Bluetooth jogs.
+     float ahead[N];
+     for(int i=0;i<N;i++){
+      const float speed=(next[i]-cmd[i])/dt;
+      const float projected=next[i]+speed*.15f;
+      ahead[i]=fminf(cfg.upper[i],fmaxf(cfg.lower[i],projected));
+     }
+     risk=fenceError(fence::path(poseOf(next),poseOf(ahead),false));
+    }
+    if(risk)brake(risk);
+    else{
+     memcpy(cmd,next,sizeof(cmd));
+     uint8_t p[56];goals(p,cfg,cmd);Serial2.write(p,56);Serial2.flush();
+    }
+   }
   }
+  if(holdPending)holdPosition();
  }
  if(now-lastTx>=100){lastTx=now;report();}
  delay(1);

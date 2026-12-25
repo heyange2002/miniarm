@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,json,time
 import numpy as np, mujoco as mj
+from fence import require_path
 root=Path(__file__).resolve().parent
 speed=np.array([15,8,10,12,18,6.])
 def parse(path,limits):
@@ -15,6 +16,7 @@ def parse(path,limits):
         if not 100<=t<=60000:raise ValueError(f'line {line}: duration')
         end=start if op=='WAIT' else np.array(list(map(float,fields)))
         if not np.isfinite(end).all() or (end<limits[:,0]).any() or (end>limits[:,1]).any() or not np.allclose(np.round(end,1),end,rtol=0,atol=1e-9):raise ValueError(f'line {line}: limits')
+        require_path(start,end,line=line)
         yield line,op,start,end,max(t/1000,max(abs(end-start)/speed))
         start=end
 def execute(model,script,scale,viewer=None,d=None):
@@ -23,6 +25,8 @@ def execute(model,script,scale,viewer=None,d=None):
     moves=list(parse(script,model.actuator_ctrlrange))
     if not 1<=len(moves)<=256 or sum(x[4] for x in moves)>600:raise ValueError('program size')
     records=[]
+    previous=np.degrees(d.qpos[:6])
+    require_path(previous,moves[0][2])
     start=time.monotonic()
     for line,op,a,b,dur in moves:
         steps=int(np.ceil(dur/scale/dt))
@@ -30,6 +34,9 @@ def execute(model,script,scale,viewer=None,d=None):
         for i in range(steps+1601):
             d.ctrl[:]=a+(b-a)*min(1,(i+1)/steps)
             mj.mj_step(model,d)
+            actual=np.degrees(d.qpos[:6])
+            require_path(previous,actual,line=line)
+            previous=actual
             if viewer and i%8==0:
                 if not viewer.is_running():return records
                 viewer.sync()

@@ -3,7 +3,7 @@ const names=['底座回转','肩部','肘部','腕俯仰','腕旋转','夹爪'],
 const texts={BOOT:'主控已启动',IDLE:'待机',PC:'中控台控制',PAD:'手柄控制',STOP:'停止锁定',PC_STOP:'中控台停止',PAD_STOP:'手柄停止',PAD_LOST:'手柄断开',PAD_TIMEOUT:'手柄报告超时',TIMEOUT:'控制心跳超时',READ_ONLY:'监看固件，禁止运动',REJECTED:'指令未执行，检查总线或模式',BAD_CAL:'标定值不合规',NVS_FAIL:'板端存储失败',CAL_OK:'标定已保存至 ESP32',CAL_REQUIRED:'尚未标定',BAD_GOAL:'目标越界',FOLLOW:'跟随误差过大',MODE_TORQUE:'位置模式或扭矩状态异常',BUS_LOST:'舵机反馈不完整',TEMP:'舵机温度超限',VOLTAGE:'电压超限',LIMIT:'当前关节角超出限位',SERVO_ERROR:'舵机状态报警',BUSY:'需先释放控制或关闭配对',PAIR_OPEN:'已开放配对 60 秒',PAIR_END:'配对窗口关闭',VERIFY_PAD:'请核对手柄地址和输入',BOUND_ONLINE:'已绑定手柄上线',PAD_OFFLINE:'手柄离线',BOUND:'手柄已绑定至开发板',UNBOUND:'已清除手柄绑定',NO_OWNER:'未持有控制权',PONG:'主控应答'};
 const defaultCfg=()=>({z:Z().fill(2048),dir:Z().fill(1),lo:baseLo.slice(),hi:baseHi.slice()});
 let simCfg=defaultCfg(),cfg=simCfg,q=Z(),target=Z(),cmd=Z(),logs=[],history=[],activeTab=0,sub=0,job=null,runManual=false,sim=true,locked=false,pending=0,grant=false,rx=null,port=null,reader=null,writer=null,closing=false,tRx=-1e5,connectedAt=0,held=new Set(),lastLine='',toastId,activeProg=false,stale=false,lastRaw=null,editDirty=false;
-const ready=()=>!sim&&!!rx&&now()-tRx<600,poseGood=()=>sim||ready()&&rx.cal&&rx.ok.every(Boolean),can=()=>!locked&&!connecting&&(sim||ready()&&grant&&rx.mode==='PC'&&poseGood()&&rx.block==='NONE');
+const ready=()=>!sim&&!!rx&&now()-tRx<600,poseGood=()=>sim||ready()&&rx.cal&&rx.ok.every(Boolean),can=()=>!locked&&!connecting&&(sim||ready()&&grant&&rx.fence===1&&rx.mode==='PC'&&poseGood()&&rx.block==='NONE');
 function say(s,bad=false,flash=true){const stamp=new Date().toLocaleTimeString('zh-CN',{hour12:false});logs.unshift({stamp,s,bad});if(logs.length>500)logs.pop();if(sub===2)drawLogs();if(flash){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').hidden=true,3100)}}
 function drawLogs(){let a=$('logs');a.replaceChildren();for(let {stamp,s,bad} of logs.slice(0,130)){let d=document.createElement('div'),t=document.createElement('time');t.textContent=stamp;d.append(t,document.createTextNode(s));if(bad)d.className='bad';a.append(d)}}
 function file(n,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -16,7 +16,12 @@ $('calgrid').innerHTML='<div><b>ID</b><b>零位</b><b>方向</b><b>下限 °</b>
 for(let i=0;i<6;i++){
  let item=document.createElement('div');item.className='joint';item.innerHTML='<div class="jheader"><b><i>J'+(i+1)+'</i>'+names[i]+'</b><output>0.0°</output></div><div class="jtrack"><button>−</button><input aria-label="'+names[i]+'" type="range" step=".1" value="0"><button>＋</button></div>';
  sw[i]=item.querySelector('input');out[i]=item.querySelector('output');$('joints').append(item);
- function adjust(x){if(!can()||job)return;target[i]=clamp(round(x),cfg.lo[i],cfg.hi[i]);runManual=true;sliders()}
+ function adjust(x){
+  if(!can()||job)return;
+  const next=target.slice();
+  next[i]=clamp(round(x),cfg.lo[i],cfg.hi[i]);
+  manual(next);
+ }
  sw[i].oninput=()=>adjust(+sw[i].value);item.querySelectorAll('button').forEach((b,j)=>{b.onclick=()=>adjust(target[i]+(j?1:-1)*Number($('step').value));b.title=names[i]+(j?'增加':'减少')});
  rows[i]=document.createElement('tr');$('records').append(rows[i]);
  $('trace').add(new Option('J'+(i+1)+' '+names[i],i));
@@ -50,6 +55,7 @@ $('apply').onclick=()=>{try{
  if(job||runManual||locked||(!sim&&(!ready()||!rx.ok.every(Boolean)||rx.mode!=='IDLE')))throw Error('停止运动并进入待机后再标定');
  let v=draft(),a=rawNow().map((x,j)=>round((x-v.z[j])*v.dir[j]*360/(4096*rat[j])));
  if(a.some((x,j)=>x<v.lo[j]||x>v.hi[j]))throw Error('按新标定换算的当前姿态越界');
+ fence.requirePath(model,q,a);
  if(sim){q=a;cfg=simCfg=v;target=q.slice();cmd=q.slice();editDirty=false;history=[];replay=null;twin.clear();say('仿真标定已应用，未写入硬件')}
  else if(confirm('已支撑臂身、确认零位、方向及安全范围？将写入 ESP32 持久配置。'))send('CAL '+v.z.flatMap((z,i)=>[z,v.dir[i],Math.round(v.lo[i]*10),Math.round(v.hi[i]*10)]).join(' '))
  }catch(e){say(e.message,true)}};
@@ -58,8 +64,40 @@ const examples={
  V3S:"# 展示回转、肩肘联动、腕部和夹爪\nMOVE  18  10 -18 -12  12  0   2000\nMOVE  18  10 -18 -12  12 -7   1450\nWAIT  400\nMOVE -18   3 -12  -4 -10 -7   2800\nMOVE -18   3 -12  -4 -10  0   1450\nMOVE   0   0   0   0   0  0   1800\n",
  V4:"# V4 桌面取放姿态 · 关节插补\nMOVE 0 16 -19.9 -8 0 8 2600\nMOVE 0 24.5 -22.6 -13.9 0 8 2000\nMOVE 0 24.5 -22.6 -13.9 0 -0.9 1600\nWAIT 500\nMOVE 0 16 -19.9 -8 0 -0.9 2000\n"
 };
-let model='V4',sample=examples.V4,replay=null,connecting=false;
+let model='V4',sample=examples.V4,replay=null,connecting=false,fenceAlarm='';
+Object.assign(texts,{FENCE_BODY:'安全围栏 · 本体干涉',FENCE_FLOOR:'安全围栏 · 桌面净空不足',FENCE_INVALID:'安全围栏 · 姿态无效'});
 const drafts={};
+const fenceDialog=$('fenceDialog');
+function writeFence(v){
+ $('floorLimit').value=v.floor;
+ $('bodyLimit').value=v.body;
+ $('lookahead').value=v.ms;
+ $('fenceError').textContent='';
+}
+$('openFence').onclick=()=>{
+ if(job||runManual||connecting||grant||pending)return;
+ held.clear();
+ writeFence(fence.settings(model));
+ $('fenceModel').textContent=model+(sim?' · 仿真':' · 实机');
+ $('fenceNote').textContent=sim?'净空范围 0.5–20 mm，手动预测范围 50–500 ms。程序始终检查整段路径。设置按型号保存在当前浏览器，仅用于本地仿真。':'串口模式固定使用 V3S 默认保护参数。仿真设置不会写入开发板。';
+ for(const el of fenceDialog.querySelectorAll('input'))el.disabled=!sim;
+ $('defaultFence').hidden=$('saveFence').hidden=!sim;
+ $('closeFence').textContent=sim?'取消':'关闭';
+ fenceDialog.showModal();
+ paint();
+};
+$('defaultFence').onclick=()=>writeFence(fence.defaults(model));
+$('closeFence').onclick=()=>fenceDialog.close();
+$('fenceForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!sim||job||runManual||connecting)return;
+ try{
+  const persisted=fence.save(model,q,{floor:$('floorLimit').valueAsNumber,body:$('bodyLimit').valueAsNumber,ms:$('lookahead').valueAsNumber});
+  fenceDialog.close();
+  validate();paint();
+  say(persisted?model+' 仿真围栏已保存':'浏览器无法保存，设置仅在本页生效',!persisted);
+ }catch(error){$('fenceError').textContent=error.message}
+};
 function selectModel(next){
  if(next===model)return;
  drafts[model]={program:$('code').value,config:simCfg,calibration:Z().map((_,i)=>inputs(i).map(e=>e.value)),editDirty};
@@ -91,14 +129,25 @@ function parse(s,start){
   if(tokens.some(x=>!/^[-+]?\d+(\.\d+)?$/.test(x)))fail('数字格式有误');
   let values=tokens.map(Number),ms=values.pop();if(!Number.isInteger(ms)||ms<100||ms>60000)fail('时间范围为 100–60000 ms');
   if(op==='MOVE'){values.forEach((x,j)=>{if(!Number.isFinite(x)||x!==round(x)||x<cfg.lo[j]||x>cfg.hi[j])fail('J'+(j+1)+' 应在 '+cfg.lo[j]+' 至 '+cfg.hi[j]+'° 内，至多一位小数')});
+   fence.requirePath(model,p,values,i+1);
    ms=Math.max(ms,...values.map((x,j)=>Math.ceil(Math.abs(x-p[j])*1000/vel[j])));p=values}
   total+=ms;arr.push({op,p:p.slice(),ms,line:i+1})
  });
  if(arr.length===0||arr.length>256||total>600000)throw Error('需 1–256 条指令，单次基准时长不超过 10 分钟');return {arr,total}
 }
 const stepSpeed=()=>+$('speed').value/100;
-function validate(){try{let v=parse($('code').value,q);$('linestate').className='mint';$('linestate').textContent='检查通过 · '+v.arr.length+' 步 · 预计 '+(v.total/1000/stepSpeed()).toFixed(1)+' 秒以上';return v}catch(e){$('linestate').className='bad';$('linestate').textContent=e.message;return null}}
-$('validate').onclick=validate;$('code').oninput=()=>$('linestate').textContent='程序已修改，请重新检查';
+function validate(executing=false){
+ try{
+  const v=parse($('code').value,q);
+  $('linestate').className='mint';
+  $('linestate').textContent='检查通过 · '+v.arr.length+' 步 · 预计 '+(v.total/1000/stepSpeed()).toFixed(1)+' 秒以上';
+  return v;
+ }catch(e){
+  if(executing===true&&e.fence)brake(e.message);
+  $('linestate').className='bad';$('linestate').textContent=e.message;return null;
+ }
+}
+$('validate').onclick=()=>validate();$('code').oninput=()=>$('linestate').textContent='程序已修改，请重新检查';
 $('blank').onclick=()=>{if($('code').value&&$('code').value!==sample&&!confirm('要清空当前草稿吗？'))return;$('code').value='';$('linestate').textContent='请记录姿态或输入指令';$('code').focus()};
 $('example').onclick=()=>{if($('code').value!==sample&&!confirm('载入示例将替换当前编辑内容，继续？'))return;$('code').value=sample;validate()};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>32768)return say('文件过大',true);$('code').value=await f.text();e.target.value='';validate()};
@@ -108,24 +157,64 @@ $('teach').onclick=$('add').onclick=teach;
 function playbackPose(frame){
  return [0,...frame.q.slice(0,3),0,frame.q[3]];
 }
+function brake(reason){
+ fenceAlarm=reason.includes('安全围栏')?reason:'安全围栏 · '+reason;
+ stop();
+ say(fenceAlarm+' · 已锁停',true);
+}
+let limitedBy='';
+function manual(next){
+ limitedBy='';
+ const reason=fence.path(model,q,next);
+ if(reason){
+  // A distant slider goal can be illegal while most of the travel is clear.
+  // Only single-axis simulation has a known straight trajectory here.
+  const axes=next.map((a,i)=>a!==q[i]?i:-1).filter(i=>i>=0);
+  if(!sim||!all(next)||axes.length!==1||fence.path(model,q,q))return brake('目标路径 · '+reason);
+  const i=axes[0], sign=Math.sign(next[i]-q[i]);
+  const candidate=q.slice();
+  const origin=Math.floor(sign*q[i]*10);
+  let lo=origin,hi=Math.ceil(sign*next[i]*10);
+  while(hi-lo>1){
+   const mid=Math.floor((lo+hi)/2);
+   candidate[i]=sign*mid/10;
+   if(fence.path(model,q,candidate))hi=mid;
+   else lo=mid;
+  }
+  candidate[i]=sign*hi/10;
+  limitedBy=fence.path(model,q,candidate)||reason;
+  if(lo===origin)return brake(limitedBy);
+  candidate[i]=sign*lo/10;
+  next=candidate;
+  sw[i].value=next[i];
+ }
+ target=next;runManual=true;sliders();
+}
 function start(demo=false){
  if(!can()||job||runManual)return;
  if(demo&&sim&&model==='V4'){
   if(v4.frames.some(f=>playbackPose(f).some((a,i)=>a<cfg.lo[i]||a>cfg.hi[i])))
    return say('抓取轨迹超出当前仿真限位',true);
+  let from=q;
+  for(const frame of v4.frames){
+   const next=playbackPose(frame);
+   const reason=fence.path(model,from,next);
+   if(reason)return brake(reason);
+   from=next;
+  }
   twin.clear();history=[];
   job={replay:true,ms:0};
   replay=v4.frames[0];
   q=playbackPose(replay);cmd=q.slice();target=q.slice();
   say('开始 V4 桌面抓取回放',false,false);paint();return;
  }
- let v;try{v=demo?parse(sample,q):validate()}catch(e){say(e.message,true);return}
+ let v;try{v=demo?parse(sample,q):validate(true)}catch(e){if(e.fence)brake(e.message);else say(e.message,true);return}
  if(!v)return;if(!sim&&(demo||!confirm('这将驱动真实关节。已确认路径、无障碍并备好物理断电开关？')))return;
  target=cmd=q.slice();target=target.slice();job={arr:v.arr,idx:0,ms:0,base:q.slice(),settle:0};say('开始'+(demo?'仿真示例':'动作程序')+' · '+v.arr.length+' 步',false,false);paint()
 }
 $('run').onclick=()=>start();$('demo').onclick=()=>job?cancel():start(true);
-$('home').onclick=()=>{if(can()&&!job&&(sim||confirm('实机将向六轴参考位运动，请确认全程无障碍。'))){target=Z();runManual=true;say('返回参考位',false,false)}};
-function resetTask(){job=null;held.clear();runManual=false;target=q.slice();cmd=q.slice();activeProg=false}
+$('home').onclick=()=>{if(can()&&!job&&(sim||confirm('实机将向六轴参考位运动，请确认全程无障碍。')))manual(Z())};
+function resetTask(){limitedBy='';job=null;held.clear();runManual=false;target=q.slice();cmd=q.slice();activeProg=false}
 function cancel(){if(!sim)return stop();resetTask();$('linestate').textContent='运行已终止';say('仿真已终止');paint()}
 $('cancel').onclick=cancel;
 function stop(){
@@ -133,7 +222,14 @@ function stop(){
  locked=true;pending=0;grant=false;resetTask();$('linestate').textContent='已停止';say(sim?'仿真已停止':'已请求停止，请核对主控回报。必要时物理断电',true);paint()
 }
 $('stop').onclick=stop;
-$('unlock').onclick=()=>{if(sim){locked=false;say('仿真停止锁已复位')}else if(ready()&&rx.mode==='STOP')send('RESET');else if(ready()&&rx.mode==='IDLE'){locked=false;say('已确认待机，需重新申请控制')}paint()};
+$('unlock').onclick=()=>{
+ if((sim||fenceAlarm||rx?.alarm?.startsWith('FENCE_'))&&(!poseGood()||fence.path(model,q,q)))return say('先确认有效反馈和当前姿态处于围栏内',true);
+ if(sim){locked=false;say('仿真停止锁已复位')}
+ else if(ready()&&rx.mode==='STOP')send('RESET');
+ else if(ready()&&rx.mode==='IDLE'){locked=false;say('已确认待机，需重新申请控制')}
+ if(!locked)fenceAlarm='';
+ paint();
+};
 $('speed').oninput=()=>{$('pct').textContent=$('speed').value+'%';$('speed').style.setProperty('--p',($('speed').value-10)/.9+'%')};$('speed').oninput();
 let lastSend=0,prevFrame=now(),lastRefresh=0;
 function step(t){
@@ -142,15 +238,26 @@ function step(t){
  if(!sim&&rx&&!ready()&&!stale){stale=true;if(grant)stop();grant=false;resetTask();say('反馈超时，姿态冻结。请检查串口与供电',true)}
  if(can()){
   if(sim&&activeTab===2&&!job&&held.has(' ')){
-   keys.forEach((pair,i)=>target[i]=clamp(target[i]+(Number(held.has(pair[1]))-Number(held.has(pair[0])))*vel[i]*.5*dt/1000,cfg.lo[i],cfg.hi[i]));runManual=true
+   const jog=ms=>keys.map((pair,i)=>{
+    const axis=Number(held.has(pair[1]))-Number(held.has(pair[0]));
+    return clamp(target[i]+axis*vel[i]*.5*ms/1000,cfg.lo[i],cfg.hi[i]);
+   });
+   const reason=fence.path(model,q,jog(dt+fence.settings(model).ms));
+   if(reason)brake(reason);
+   else{target=jog(dt);runManual=true}
   }
   let ds=dt*stepSpeed();
   if(job?.replay){
    job.ms+=Math.max(0,gap)*stepSpeed();
    const index=Math.min(Math.floor(job.ms/20),v4.frames.length-1);
-   replay=v4.frames[index];
-   q=playbackPose(replay);target=q.slice();cmd=q.slice();
-   if(index===v4.frames.length-1){
+   const next=playbackPose(v4.frames[index]);
+   const reason=fence.path(model,q,next);
+   if(reason)brake(reason);
+   else{
+    replay=v4.frames[index];
+    q=next;target=q.slice();cmd=q.slice();
+   }
+   if(job&&index===v4.frames.length-1){
     job=null;$('linestate').textContent='抓取回放完成';say('抓取回放完成 · 离桌 '+replay.gap.toFixed(2)+' mm');
    }
   }else if(job){
@@ -165,10 +272,31 @@ function step(t){
    }
   }
   if(runManual)replay=null;
-  cmd=cmd.map((a,i)=>a+clamp(target[i]-a,-vel[i]*ds/1000,vel[i]*ds/1000));
-  if(sim)q=cmd.slice();
-  if(runManual&&cmd.every((a,i)=>Math.abs(a-target[i])<.01)&&q.every((a,i)=>Math.abs(a-target[i])<.6))runManual=false;
-  if(!sim&&t-lastSend>=60){lastSend=t;send('G '+cmd.map(a=>Math.round(a*10)).join(' '))}
+  if(can()&&!job?.replay){
+   const next=cmd.map((a,i)=>a+clamp(target[i]-a,-vel[i]*ds/1000,vel[i]*ds/1000));
+   const changed=next.some((x,i)=>x!==cmd[i]);
+   let reason='';
+   if(changed||!sim){
+    reason=fence.path(model,cmd,next);
+    if(!reason&&!sim)reason=fence.path(model,q,next.map(round));
+    if(!reason&&runManual){
+     // Independent jog axes can reach their targets at different times.
+     const seconds=fence.settings(model).ms/1000;
+     const ahead=next.map((a,i)=>a+clamp(target[i]-a,-vel[i]*seconds,vel[i]*seconds));
+     reason=fence.path(model,next,ahead);
+    }
+   }
+   if(reason)brake(reason);
+   else{
+    cmd=next;
+    if(sim)q=cmd.slice();
+    if(runManual&&cmd.every((a,i)=>Math.abs(a-target[i])<.01)&&q.every((a,i)=>Math.abs(a-target[i])<.6)){
+     runManual=false;
+     if(limitedBy)brake(limitedBy);
+    }
+    if(!sim&&t-lastSend>=60){lastSend=t;send('G '+cmd.map(a=>Math.round(a*10)).join(' '))}
+   }
+  }
  }
  twin.frame(q,replay);
  if(t-lastRefresh>100){lastRefresh=t;if(poseGood()){history.push({t,q:q.slice(),target:shown().slice(),stamp:new Date().toISOString(),extra:sim?[...rawNow(),...Array(18).fill(''),'SIM']:[...rx.raw,...rx.u.map(x=>x/10),...rx.t,...rx.i,rx.mode]});if(history.length>2000)history.shift()}paint()}
@@ -200,7 +328,11 @@ function packet(s){
  if(poseGood())q=f.q.map(x=>x/10);
  if(old&&old.ok.join()!==f.ok.join())say('在线舵机 '+f.ok.map((b,i)=>b?'J'+(i+1):'').filter(Boolean).join('、')+' ('+f.ok.filter(Boolean).length+'/6)',!f.ok.every(Boolean),false);
  if(f.mode==='STOP'){locked=true;pending=0}
- if(old?.mode==='STOP'&&f.mode==='IDLE'){locked=false;pending=0}
+ if(old?.mode==='STOP'&&f.mode==='IDLE'){locked=false;pending=0;fenceAlarm=''}
+ if(['PC','PAD'].includes(f.mode)){
+  const reason=f.fence!==1?'板端围栏未启用':!poseGood()?'反馈无效':fence.path(model,q,f.target.map(x=>x/10));
+  if(reason){if(!locked)brake(reason);return}
+ }
  if(f.mode!=='PC'||!f.motion||!poseGood()||f.block!=='NONE'){if(grant)resetTask();grant=false}
  if(f.mode==='PC'&&!grant&&pending>ts&&!locked&&poseGood()&&f.motion&&f.block==='NONE'){grant=true;pending=0;resetTask()}
  if(!grant){target=q.slice();cmd=q.slice()}
@@ -232,7 +364,7 @@ async function closeBoard(){
 }
 $('connect').onclick=()=>sim?openBoard():closeBoard();
 $('claim').onclick=()=>{if(grant){send('RELEASE');grant=false;resetTask();pending=0;return}
- if(!ready()||rx.mode!=='IDLE'||rx.block!=='NONE'||!rx.motion||locked)return;
+ if(!ready()||rx.fence!==1||rx.mode!=='IDLE'||rx.block!=='NONE'||!rx.motion||locked)return;
  if(confirm('接管后滑杆与程序能驱动实机。已验证零位、方向、限位、物理断电及工作区无人？')){pending=now()+1400;send('CLAIM')}};
 $('pair').onclick=()=>send('PAIR');
 $('bind').onclick=()=>{if(confirm('仅绑定当前手柄 '+rx.addr+'？请确认摇杆和肩键响应属于自己的手柄。'))send('BIND')};
@@ -256,7 +388,8 @@ function plot(){
 }
 function paint(){
  let r=ready(),good=poseGood(),t=shown(),disabled=!can()||!!job,wait=!sim&&!r,live=!sim&&r;
- $('model').disabled=!sim||connecting||!!job||runManual;
+ $('openFence').disabled=connecting||!!job||runManual||grant||!!pending;
+ $('model').disabled=!sim||connecting||!!job||runManual||locked;
  $('connect').disabled=connecting;
  $('connect').textContent=sim?(model==='V4'?'连接 V3S 开发板':'连接开发板'):'断开串口';
  $('source').className='chip'+(!sim?' warn':'');$('source').textContent=sim?'●　 本地仿真':r?'●　 ESP32 实机':'●　 无遥测';
@@ -264,20 +397,33 @@ function paint(){
  $('bus').textContent=sim?'6 个虚拟关节':r?rx.ok.filter(Boolean).length+'/6 在线 · 帧 '+rx.seq:'—';
  $('padstate').textContent=sim?'手柄演练可用':!r?'':rx.pad===2?'已绑定手柄在线':rx.pad?'手柄待绑定':'手柄离线';
  $('owner').textContent=sim?'仿真控制':r?(rx.motion?'运动固件':'只读固件'):'';
- $('claim').hidden=!live||!rx.motion||locked;$('claim').disabled=!r||!grant&&(rx.mode!=='IDLE'||rx.block!=='NONE'||rx.pair||pending>now());
+ $('claim').hidden=!live||!rx.motion||locked;$('claim').disabled=!r||rx.fence!==1||!grant&&(rx.mode!=='IDLE'||rx.block!=='NONE'||rx.pair||pending>now());
  $('claim').textContent=grant?'释放控制':'申请控制';
  $('unlock').hidden=!locked;$('unlock').disabled=!sim&&!r;
  $('dataSource').textContent=sim?'本地运动学 · 非实机反馈':good?'六轴编码器反馈 · 实机映射':'无有效姿态 · 模型冻结';
  $('tip').hidden=!locked&&good&&(!live||rx.block==='NONE');
  $('tip').textContent=sim?'仿真停止锁定':!r?'无主控遥测 · 禁止运动':locked?(texts[rx.alarm]||'停止锁定'):(texts[rx.block]||'无有效姿态');
+ if(locked&&fenceAlarm)$('tip').textContent=fenceAlarm+' · 已锁停';
  $('stage').style.opacity=good?1:.37;$('xyz').parentElement.style.visibility=good?'visible':'hidden';
  $('jogHint').textContent=sim?'拖动滑杆或点按 ± 调整目标。可将姿态追加到动作程序。':!r?'等待真实反馈，未连接时不能控制。':!rx.motion?'当前为只读固件，可监看、标定、配对。':grant?'正在控制实机，切出窗口触发停止。':'手柄和中控台互斥，待机时可申请控制。';
  sliders();
  $('speed').disabled=!can();$('home').disabled=disabled;$('teach').disabled=$('add').disabled=!good||!!job;
  if(model==='V4'){
-  const row=v4.scan[Math.round((q[1]+45)*4)];
-  $('dataSource').textContent='J2 最小间隙 '+Math.min(...row.slice(1)).toFixed(2)+' mm · 桌面 Z = 0';
   $('jogHint').textContent=replay?'方块离桌 '+replay.gap.toFixed(2)+' mm · 指尖离桌 '+replay.tip.toFixed(2)+' mm · '+(replay.contacts.every(Boolean)?'双侧接触':'未夹紧'):'方块中心距底座外沿 200 mm。播放抓取可查看夹指接触和提升高度。';
+ }
+ if(live&&rx.motion&&rx.fence!==1)$('jogHint').textContent='当前固件未报告板端安全围栏，更新固件后可申请控制。';
+ if(sim)$('owner').textContent=locked?'停止锁定':limitedBy?'已限位 · '+limitedBy:'围栏已启用';
+ const gap=good?fence.measure(model,q):null;
+ const mm=x=>x.toFixed(2)+' mm';
+ if(sim)$('dataSource').textContent=gap?'估算净空 · 桌面 '+mm(gap.floor)+' · 本体 '+mm(gap.body):'围栏不可用 · 禁止运动';
+ if(fenceDialog.open){
+  $('floorNow').textContent=gap?mm(gap.floor):'—';
+  $('bodyNow').textContent=gap?mm(gap.body):'—';
+  $('nearPair').textContent=gap?'本体最近部件 · '+gap.pair:'无有效姿态';
+  if(gap&&model==='V4'){
+   const row=v4.scan[Math.round((q[1]+45)*4)];
+   $('nearPair').textContent+='　肩部装配间隙（独立扫描）'+mm(Math.min(...row.slice(1)));
+  }
  }
  $('demo').textContent=job?'■　终止运行':model==='V4'?'▶　播放桌面抓取':'▶　运行仿真示例';$('demo').hidden=!sim;$('demo').disabled=locked||runManual||connecting;
  $('blank').disabled=$('code').disabled=$('import').disabled=$('example').disabled=!!job;$('run').disabled=disabled||runManual;$('cancel').disabled=!job;
@@ -309,10 +455,10 @@ $('dump').onclick=()=>{
  if(sub===2)file('MiniArm-log.csv','\uFEFF时间,类型,事件\n'+logs.map(l=>[l.stamp,l.bad?'WARN':'INFO',l.s].map(quote).join(',')).join('\n'));
  else file('MiniArm-trace.csv','\uFEFF时间,来源,J1,J2,J3,J4,J5,J6,T1,T2,T3,T4,T5,T6,Raw1,Raw2,Raw3,Raw4,Raw5,Raw6,V1,V2,V3,V4,V5,V6,Temp1,Temp2,Temp3,Temp4,Temp5,Temp6,Iraw1,Iraw2,Iraw3,Iraw4,Iraw5,Iraw6,Owner\n'+history.map(h=>[h.stamp,sim?'SIM':'STS',...h.q.map(round),...h.target.map(round),...h.extra].join(',')).join('\n'))
 };
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){stop();return}
+window.addEventListener('keydown',e=>{if(fenceDialog.open&&sim)return;if(e.key==='Escape'){stop();return}
  let k=e.key.toUpperCase();if(!sim||activeTab!==2||job||locked||$('help').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(k===' '||keys.join('').includes(k)){e.preventDefault();held.add(k)}});
-window.addEventListener('keyup',e=>{held.delete(e.key.toUpperCase());if(activeTab===2&&sim&&!job){target=q.slice();cmd=q.slice();runManual=false}});
+window.addEventListener('keyup',e=>{held.delete(e.key.toUpperCase());if(activeTab===2&&sim&&!job&&!fenceDialog.open){resetTask()}});
 function blurStop(){held.clear();if(grant||pending)stop();else if(sim&&activeTab===2&&!job)resetTask()}
 window.addEventListener('blur',blurStop);document.addEventListener('visibilitychange',()=>{if(document.hidden)blurStop()});window.addEventListener('pagehide',blurStop);
 say('Studio 已启动 · 本地运动学 / ESP32 未连接',false,false);readCfg();validate();paint();requestAnimationFrame(step);
