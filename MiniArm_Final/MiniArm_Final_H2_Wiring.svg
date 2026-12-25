@@ -1,0 +1,506 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 1485" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">MiniArm Final · H2 电源仓电路接线图</title>
+<desc id="desc">电池和适配器择一接入 XIN。TX 分至主路 K0、U4、FT、D0 和控制路 FC、UC。控制回路包括温控、自保持、接触器线圈。右侧标明 PD 配电、回灌保护及 A7 辅助支路。仅供断电核线。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}path,line,polyline{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect x="0" y="0" width="2100" height="1485" rx="0" fill="#f3f7f9" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="2100" height="112" rx="0" fill="#152f45" stroke="none" stroke-width="1.6"/>
+<text x="40" y="48" font-size="36" font-weight="700" text-anchor="start" fill="#ffffff">MiniArm Final   /   H2 电源仓电路接线图</text>
+<text x="42" y="86" font-size="19" font-weight="500" text-anchor="start" fill="#c2d7e2">直流侧接线  ·  按功能端子绘制  ·  触点为断电初始状态  ·  N 号对应整机路径表</text>
+<line x1="1130" y1="59" x2="1175" y2="59" stroke="#ff6569" stroke-width="5"/>
+<text x="1187" y="66" font-size="19" font-weight="600" text-anchor="start" fill="#ffffff">正线</text>
+<line x1="1275" y1="59" x2="1320" y2="59" stroke="#b1d5ee" stroke-width="5"/>
+<text x="1332" y="66" font-size="19" font-weight="600" text-anchor="start" fill="#ffffff">负回线</text>
+<circle cx="1445" cy="59" r="6" stroke="#74e2ce" stroke-width="2" fill="#74e2ce"/>
+<text x="1465" y="66" font-size="19" font-weight="600" text-anchor="start" fill="#ffffff">连接点</text>
+<text x="1565" y="66" font-size="19" font-weight="600" text-anchor="start" fill="#ffffff">同名端子相连</text>
+<rect x="1760" y="28" width="300" height="56" rx="8" fill="#ffe5bf" stroke="none" stroke-width="1.6"/>
+<text x="1910" y="64" font-size="21" font-weight="700" text-anchor="middle" fill="#773500">断电核线用  /  禁止试送电</text>
+<g id="A"><title>输入、主降压与控制供电</title>
+<rect x="36" y="134" width="1276" height="566" rx="15" fill="#ffffff" stroke="#c6d5de" stroke-width="1.6"/>
+<rect x="56" y="149" width="36" height="34" rx="7" fill="#00776f" stroke="none" stroke-width="1.6"/>
+<text x="74" y="174" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+<text x="107" y="175" font-size="24" font-weight="700" text-anchor="start" fill="#152f45">输入、主降压与控制供电</text>
+<text x="1290" y="173" font-size="17" font-weight="500" text-anchor="end" fill="#435e73">BAT 和 PS1 只接一个  ·  断电换插，禁止并联</text>
+<line x1="57" y1="197" x2="1291" y2="197" stroke="#c6d5de" stroke-width="1.4"/>
+<rect x="60" y="214" width="658" height="96" rx="8" fill="#eff5f8" stroke="none" stroke-width="1.6"/>
+<text x="77" y="244" font-size="18" font-weight="700" text-anchor="start" fill="#00776f">BAT</text>
+<text x="145" y="244" font-size="18" font-weight="600" text-anchor="start" fill="#152f45">6S 成品包  ·  22.2 V  →  FB 20 A  →  输出开关</text>
+<text x="77" y="286" font-size="18" font-weight="700" text-anchor="start" fill="#00776f">PS1</text>
+<text x="145" y="286" font-size="18" font-weight="600" text-anchor="start" fill="#152f45">24 V 适配器  →  H1 / DC1 近源 15 A 保险</text>
+<text x="611" y="244" font-size="16" font-weight="600" text-anchor="middle" fill="#cf3339">N032</text>
+<text x="677" y="244" font-size="16" font-weight="600" text-anchor="middle" fill="#244660">N052</text>
+<text x="611" y="286" font-size="16" font-weight="600" text-anchor="middle" fill="#cf3339">N033</text>
+<text x="677" y="286" font-size="16" font-weight="600" text-anchor="middle" fill="#244660">N053</text>
+<line x1="76" y1="261" x2="702" y2="261" stroke="#c6d5de" stroke-width="1"/>
+<text x="794" y="253" font-size="19" font-weight="700" text-anchor="middle" fill="#00776f">二选一</text>
+<text x="794" y="281" font-size="17" font-weight="600" text-anchor="middle" fill="#435e73">XT60U-F</text>
+<line x1="873" y1="262" x2="903" y2="262" stroke="#00776f" stroke-width="3"/>
+<line x1="894" y1="255" x2="903" y2="262" stroke="#00776f" stroke-width="3"/>
+<line x1="894" y1="269" x2="903" y2="262" stroke="#00776f" stroke-width="3"/>
+<rect x="917" y="214" width="146" height="96" rx="7" fill="#e8f6f3" stroke="#00776f" stroke-width="1.6"/>
+<text x="982" y="254" font-size="23" font-weight="700" text-anchor="middle" fill="#152f45">XIN</text>
+<text x="982" y="281" font-size="17" font-weight="600" text-anchor="middle" fill="#435e73">XT60U-M</text>
+<text x="1045" y="245" font-size="21" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<line x1="1063" y1="238" x2="1200" y2="238" stroke="#cf3339" stroke-width="3.5"/>
+<circle cx="1063" cy="238" r="5" stroke="#cf3339" stroke-width="2" fill="#ffffff"/>
+<text x="1132" y="229" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N034</text>
+<rect x="1200.0" y="219" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="1240" y="245" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">TX+</text>
+<text x="1045" y="295" font-size="21" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<line x1="1063" y1="288" x2="1200" y2="288" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1063" cy="288" r="5" stroke="#244660" stroke-width="2" fill="#ffffff"/>
+<text x="1132" y="279" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N054</text>
+<rect x="1200.0" y="269" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1240" y="295" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">TX−</text>
+<line x1="60" y1="329" x2="1288" y2="329" stroke="#c6d5de" stroke-width="1.4"/>
+<line x1="144" y1="394" x2="215" y2="394" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="263" y1="394" x2="382" y2="394" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="215" y1="394" x2="259" y2="375" stroke="#152f45" stroke-width="4"/>
+<circle cx="215" cy="394" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="263" cy="394" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="239" y="357" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">K0 主触点</text>
+<text x="239" y="425" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">常开 · 线圈见 B</text>
+<text x="180" y="381" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N035</text>
+<text x="323" y="381" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N073</text>
+<line x1="144" y1="496" x2="382" y2="496" stroke="#244660" stroke-width="3.5"/>
+<text x="264" y="484" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N055</text>
+<rect x="64.0" y="375" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="104" y="401" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">TX+</text>
+<rect x="64.0" y="477" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="104" y="503" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">TX−</text>
+<rect x="64.0" y="561" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="104" y="587" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">TX+</text>
+<rect x="64.0" y="634" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="104" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">TX−</text>
+<rect x="382" y="367" width="248" height="156" rx="9" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<circle cx="382" cy="394" r="5" stroke="#cf3339" stroke-width="2" fill="#ffffff"/>
+<circle cx="630" cy="394" r="5" stroke="#cf3339" stroke-width="2" fill="#ffffff"/>
+<text x="396" y="398" font-size="16" font-weight="700" text-anchor="start" fill="#cf3339">IN+</text>
+<text x="616" y="398" font-size="16" font-weight="700" text-anchor="end" fill="#cf3339">OUT+</text>
+<circle cx="382" cy="496" r="5" stroke="#244660" stroke-width="2" fill="#ffffff"/>
+<circle cx="630" cy="496" r="5" stroke="#244660" stroke-width="2" fill="#ffffff"/>
+<text x="396" y="509" font-size="16" font-weight="700" text-anchor="start" fill="#244660">IN−</text>
+<text x="616" y="509" font-size="16" font-weight="700" text-anchor="end" fill="#244660">OUT−</text>
+<text x="506" y="425.0" font-size="21" font-weight="700" text-anchor="middle" fill="#152f45">U4 主降压</text>
+<text x="506" y="451.0" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">DAYGREEN B30-24-12A</text>
+<text x="506" y="473.0" font-size="15" font-weight="500" text-anchor="middle" fill="#435e73">18–35 V → 12 V / 30 A</text>
+<line x1="630" y1="394" x2="1200" y2="394" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="630" y1="496" x2="1200" y2="496" stroke="#244660" stroke-width="3.5"/>
+<rect x="703.0" y="384" width="54" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="703.0" y1="394" x2="757.0" y2="394" stroke="#cf3339" stroke-width="3"/>
+<text x="730" y="362" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">FT 25 A</text>
+<text x="666" y="383" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N040</text>
+<text x="797" y="383" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N074</text>
+<text x="937" y="383" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N075</text>
+<text x="794" y="483" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N060</text>
+<path d="M839 376 L839 412 L876 394 Z" fill="#152f45" stroke="#152f45" stroke-width="2"/>
+<line x1="877" y1="375" x2="877" y2="413" stroke="#152f45" stroke-width="4"/>
+<text x="858" y="362" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">D0</text>
+<text x="834" y="430" font-size="18" font-weight="700" text-anchor="middle" fill="#152f45">A</text>
+<text x="881" y="430" font-size="18" font-weight="700" text-anchor="middle" fill="#152f45">K</text>
+<text x="858" y="456" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">LGK2S16045</text>
+<rect x="1200.0" y="375" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="1240" y="401" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">PD+</text>
+<rect x="1200.0" y="477" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1240" y="503" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">PD−</text>
+<circle cx="993" cy="394" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="993" cy="496" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<line x1="993" y1="394" x2="993" y2="422" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="993" y1="468" x2="993" y2="496" stroke="#244660" stroke-width="3.5"/>
+<text x="993" y="376" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N045</text>
+<text x="993" y="519" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N065</text>
+<line x1="993" y1="420" x2="993" y2="439" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="993" y1="451" x2="993" y2="470" stroke="#244660" stroke-width="3.5"/>
+<line x1="975" y1="439" x2="1011" y2="439" stroke="#152f45" stroke-width="4"/>
+<line x1="975" y1="451" x2="1011" y2="451" stroke="#152f45" stroke-width="4"/>
+<text x="974" y="432" font-size="18" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1019" y="441" font-size="18" font-weight="700" text-anchor="start" fill="#152f45">C1</text>
+<text x="1019" y="463" font-size="16" font-weight="600" text-anchor="start" fill="#435e73">470 µF</text>
+<circle cx="1120" cy="394" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1120" cy="496" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<line x1="1120" y1="394" x2="1120" y2="422" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1120" y1="468" x2="1120" y2="496" stroke="#244660" stroke-width="3.5"/>
+<text x="1120" y="376" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N048</text>
+<text x="1120" y="519" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N068</text>
+<rect x="1111" y="422" width="18" height="46" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="3"/>
+<text x="1140" y="441" font-size="18" font-weight="700" text-anchor="start" fill="#152f45">R1</text>
+<text x="1140" y="463" font-size="16" font-weight="600" text-anchor="start" fill="#435e73">1 kΩ</text>
+<line x1="60" y1="535" x2="1288" y2="535" stroke="#c6d5de" stroke-width="1.4"/>
+<line x1="144" y1="580" x2="382" y2="580" stroke="#cf3339" stroke-width="3.5"/>
+<rect x="212.0" y="570" width="54" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="212.0" y1="580" x2="266.0" y2="580" stroke="#cf3339" stroke-width="3"/>
+<text x="180" y="568" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N036</text>
+<text x="323" y="568" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N072</text>
+<text x="239" y="614" font-size="19" font-weight="700" text-anchor="middle" fill="#9b4413">FC  待定值</text>
+<line x1="144" y1="653" x2="382" y2="653" stroke="#244660" stroke-width="3.5"/>
+<text x="264" y="642" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N056</text>
+<rect x="382" y="553" width="248" height="127" rx="9" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<circle cx="382" cy="580" r="5" stroke="#cf3339" stroke-width="2" fill="#ffffff"/>
+<circle cx="630" cy="580" r="5" stroke="#cf3339" stroke-width="2" fill="#ffffff"/>
+<text x="396" y="584" font-size="16" font-weight="700" text-anchor="start" fill="#cf3339">IN+</text>
+<text x="616" y="584" font-size="16" font-weight="700" text-anchor="end" fill="#cf3339">OUT+</text>
+<circle cx="382" cy="653" r="5" stroke="#244660" stroke-width="2" fill="#ffffff"/>
+<circle cx="630" cy="653" r="5" stroke="#244660" stroke-width="2" fill="#ffffff"/>
+<text x="396" y="666" font-size="16" font-weight="700" text-anchor="start" fill="#244660">IN−</text>
+<text x="616" y="666" font-size="16" font-weight="700" text-anchor="end" fill="#244660">OUT−</text>
+<text x="506" y="596.5" font-size="21" font-weight="700" text-anchor="middle" fill="#152f45">UC 控制降压</text>
+<text x="506" y="622.5" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">DAYGREEN B05-24-12A</text>
+<text x="506" y="644.5" font-size="15" font-weight="500" text-anchor="middle" fill="#435e73">18–35 V → 12 V / 5 A</text>
+<line x1="630" y1="580" x2="718" y2="580" stroke="#cf3339" stroke-width="3.5"/>
+<rect x="718.0" y="561" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="758" y="587" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">UC+</text>
+<line x1="630" y1="653" x2="718" y2="653" stroke="#244660" stroke-width="3.5"/>
+<rect x="718.0" y="634" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="758" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">UC−</text>
+<text x="831" y="579" font-size="19" font-weight="700" text-anchor="start" fill="#9b4413">UC 在 K0 前取电，SW1 关闭后仍可能带电。</text>
+<text x="831" y="618" font-size="18" font-weight="500" text-anchor="start" fill="#435e73">C1 为 25 V 电解，R1 为 0.5 W 泄放电阻。</text>
+<text x="831" y="653" font-size="18" font-weight="500" text-anchor="start" fill="#435e73">两者分别跨接在 D0 后的 PD+ 和 PD− 之间。</text>
+</g>
+<g id="B"><title>启停、自保持与接触器</title>
+<rect x="36" y="720" width="1276" height="472" rx="15" fill="#ffffff" stroke="#c6d5de" stroke-width="1.6"/>
+<rect x="56" y="735" width="36" height="34" rx="7" fill="#00776f" stroke="none" stroke-width="1.6"/>
+<text x="74" y="760" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+<text x="107" y="761" font-size="24" font-weight="700" text-anchor="start" fill="#152f45">启停、自保持与接触器</text>
+<text x="1290" y="759" font-size="17" font-weight="500" text-anchor="end" fill="#435e73">K-A、K-B 同属继电器 K  ·  K0 线圈控制 A 区主触点</text>
+<line x1="57" y1="783" x2="1291" y2="783" stroke="#c6d5de" stroke-width="1.4"/>
+<rect x="64.0" y="837" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="104" y="863" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">UC+</text>
+<line x1="144" y1="856" x2="218" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="266" y1="856" x2="315" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="218" y1="856" x2="266" y2="856" stroke="#152f45" stroke-width="4"/>
+<line x1="266" y1="856" x2="266" y2="845" stroke="#152f45" stroke-width="3"/>
+<circle cx="218" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="266" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="242" y="819" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">ST 温控</text>
+<text x="242" y="887" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">常闭 · 贴 D0 散热面</text>
+<line x1="315" y1="856" x2="387" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="435" y1="856" x2="552" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="387" y1="856" x2="431" y2="837" stroke="#152f45" stroke-width="4"/>
+<circle cx="387" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="435" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="411" y="819" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">SW1 使能</text>
+<text x="411" y="887" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">自锁 · COM / ON</text>
+<text x="179" y="844" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N037</text>
+<text x="326" y="844" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N076</text>
+<text x="491" y="844" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N077</text>
+<line x1="552" y1="856" x2="673" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="721" y1="856" x2="847" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="673" y1="856" x2="717" y2="837" stroke="#152f45" stroke-width="4"/>
+<circle cx="673" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="721" cy="856" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="697" y="819" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">SW2 启动</text>
+<text x="697" y="887" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">瞬时常开</text>
+<text x="792" y="844" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N079</text>
+<line x1="552" y1="948" x2="673" y2="948" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="721" y1="948" x2="847" y2="948" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="673" y1="948" x2="717" y2="929" stroke="#152f45" stroke-width="4"/>
+<circle cx="673" cy="948" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="721" cy="948" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="697" y="911" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">K-A 自保持</text>
+<text x="697" y="979" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">COM / NO</text>
+<text x="792" y="936" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N080</text>
+<line x1="552" y1="856" x2="552" y2="948" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="847" y1="856" x2="847" y2="948" stroke="#cf3339" stroke-width="3.5"/>
+<circle cx="552" cy="856" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="847" cy="856" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<text x="552" y="837" font-size="19" font-weight="700" text-anchor="middle" fill="#00776f">E</text>
+<text x="608" y="935" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N078</text>
+<line x1="847" y1="856" x2="940" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="940" y1="856" x2="984" y2="856" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1100" y1="856" x2="1200" y2="856" stroke="#244660" stroke-width="3.5"/>
+<rect x="984" y="834" width="116" height="44" rx="3" fill="#e8f6f3" stroke="#152f45" stroke-width="2.5"/>
+<text x="1042" y="864" font-size="22" font-weight="700" text-anchor="middle" fill="#152f45">K</text>
+<text x="999" y="862" font-size="19" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1085" y="862" font-size="19" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1042" y="821" font-size="17" font-weight="600" text-anchor="middle" fill="#435e73">DC 12 V 线圈</text>
+<line x1="940" y1="856" x2="940" y2="928" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1144" y1="856" x2="1144" y2="928" stroke="#244660" stroke-width="3.5"/>
+<line x1="940" y1="928" x2="970" y2="928" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1114" y1="928" x2="1144" y2="928" stroke="#244660" stroke-width="3.5"/>
+<circle cx="940" cy="856" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1144" cy="856" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="970.0" y="907" width="144" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="986.0" y="935" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1098.0" y="935" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1042" y="935" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">TV1 抑制</text>
+<text x="907" y="914" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N038</text>
+<text x="1176" y="914" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N058</text>
+<text x="1173" y="845" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N057</text>
+<rect x="1200.0" y="837" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1240" y="863" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">UC−</text>
+<rect x="65" y="918" width="420" height="69" rx="8" fill="#e8f6f3" stroke="none" stroke-width="1.6"/>
+<text x="81" y="945" font-size="17" font-weight="600" text-anchor="start" fill="#00776f">按下 SW2 后，K-A 闭合并保持 K 吸合。</text>
+<text x="81" y="971" font-size="17" font-weight="600" text-anchor="start" fill="#00776f">ST 或 SW1 断开时，K 释放，K-B 断开。</text>
+<line x1="61" y1="1001" x2="1288" y2="1001" stroke="#c6d5de" stroke-width="1.4"/>
+<rect x="64.0" y="1048" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="104" y="1074" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">UC+</text>
+<line x1="144" y1="1067" x2="673" y2="1067" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="721" y1="1067" x2="940" y2="1067" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="673" y1="1067" x2="717" y2="1048" stroke="#152f45" stroke-width="4"/>
+<circle cx="673" cy="1067" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<circle cx="721" cy="1067" r="5" stroke="#152f45" stroke-width="2" fill="#ffffff"/>
+<text x="697" y="1030" font-size="20" font-weight="700" text-anchor="middle" fill="#152f45">K-B 驱动</text>
+<text x="697" y="1098" font-size="16" font-weight="500" text-anchor="middle" fill="#435e73">COM / NO</text>
+<text x="391" y="1055" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N081</text>
+<text x="819" y="1055" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N082</text>
+<line x1="940" y1="1067" x2="984" y2="1067" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1100" y1="1067" x2="1200" y2="1067" stroke="#244660" stroke-width="3.5"/>
+<rect x="984" y="1045" width="116" height="44" rx="3" fill="#e8f6f3" stroke="#152f45" stroke-width="2.5"/>
+<text x="1042" y="1075" font-size="22" font-weight="700" text-anchor="middle" fill="#152f45">K0</text>
+<text x="999" y="1073" font-size="19" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1085" y="1073" font-size="19" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1042" y="1032" font-size="17" font-weight="600" text-anchor="middle" fill="#435e73">DC 12 V 线圈</text>
+<line x1="940" y1="1067" x2="940" y2="1139" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1144" y1="1067" x2="1144" y2="1139" stroke="#244660" stroke-width="3.5"/>
+<line x1="940" y1="1139" x2="970" y2="1139" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1114" y1="1139" x2="1144" y2="1139" stroke="#244660" stroke-width="3.5"/>
+<circle cx="940" cy="1067" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1144" cy="1067" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="970.0" y="1118" width="144" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="986.0" y="1146" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1098.0" y="1146" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1042" y="1146" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">TV2 抑制</text>
+<text x="907" y="1125" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N039</text>
+<text x="1176" y="1125" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N059</text>
+<text x="1173" y="1056" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N083</text>
+<rect x="1200.0" y="1048" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1240" y="1074" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">UC−</text>
+<text x="68" y="1134" font-size="19" font-weight="600" text-anchor="start" fill="#152f45">K-B 从 UC+ 直接取电，只控制 K0 线圈。K0 主触点串在 U4 输入正线上。</text>
+<text x="68" y="1167" font-size="17" font-weight="500" text-anchor="start" fill="#435e73">TV1、TV2 按线圈规格选用，若内置抑制则不重复外接。SW1、SW2 灯脚留空并绝缘。</text>
+</g>
+<g id="C"><title>PD 分路与回灌保护</title>
+<rect x="1332" y="134" width="732" height="824" rx="15" fill="#ffffff" stroke="#c6d5de" stroke-width="1.6"/>
+<rect x="1352" y="149" width="36" height="34" rx="7" fill="#00776f" stroke="none" stroke-width="1.6"/>
+<text x="1370" y="174" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+<text x="1403" y="175" font-size="24" font-weight="700" text-anchor="start" fill="#152f45">PD 分路与回灌保护</text>
+<text x="2042" y="173" font-size="17" font-weight="500" text-anchor="end" fill="#435e73">DAIER FB-1902  ·  12 路逻辑分配</text>
+<line x1="1353" y1="197" x2="2043" y2="197" stroke="#c6d5de" stroke-width="1.4"/>
+<rect x="1382.0" y="216" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="1422" y="242" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">PD+</text>
+<rect x="1940.0" y="216" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1980" y="242" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">PD−</text>
+<text x="1670" y="242" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">各支路单独回到 PD 负极排</text>
+<line x1="1422" y1="254" x2="1422" y2="807" stroke="#cf3339" stroke-width="5"/>
+<line x1="1980" y1="254" x2="1980" y2="807" stroke="#244660" stroke-width="5"/>
+<text x="1373" y="302" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">01</text>
+<line x1="1422" y1="296" x2="1650" y2="296" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="296" x2="1980" y2="296" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="296" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="296" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="286" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="296" x2="1534.0" y2="296" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="279" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F1  4 A</text>
+<text x="1593" y="286" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N011</text>
+<text x="1925" y="286" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N012</text>
+<rect x="1650.0" y="275" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="303" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="303" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="303" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P1   J1 底座</text>
+<text x="1373" y="357" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">02</text>
+<line x1="1422" y1="351" x2="1650" y2="351" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="351" x2="1980" y2="351" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="351" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="351" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="341" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="351" x2="1534.0" y2="351" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="334" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F2  4 A</text>
+<text x="1593" y="341" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N001</text>
+<text x="1925" y="341" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N002</text>
+<rect x="1650.0" y="330" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="358" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="358" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="358" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P2   J2 肩部</text>
+<text x="1373" y="412" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">03</text>
+<line x1="1422" y1="406" x2="1650" y2="406" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="406" x2="1980" y2="406" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="406" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="406" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="396" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="406" x2="1534.0" y2="406" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="389" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F3  4 A</text>
+<text x="1593" y="396" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N003</text>
+<text x="1925" y="396" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N004</text>
+<rect x="1650.0" y="385" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="413" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="413" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="413" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P3   J3 肘部</text>
+<text x="1373" y="467" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">04</text>
+<line x1="1422" y1="461" x2="1650" y2="461" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="461" x2="1980" y2="461" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="461" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="461" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="451" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="461" x2="1534.0" y2="461" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="444" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F4  4 A</text>
+<text x="1593" y="451" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N005</text>
+<text x="1925" y="451" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N006</text>
+<rect x="1650.0" y="440" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="468" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="468" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="468" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P4   J4 腕俯仰</text>
+<text x="1373" y="522" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">05</text>
+<line x1="1422" y1="516" x2="1650" y2="516" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="516" x2="1980" y2="516" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="516" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="516" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="506" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="516" x2="1534.0" y2="516" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="499" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F5  4 A</text>
+<text x="1593" y="506" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N007</text>
+<text x="1925" y="506" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N008</text>
+<rect x="1650.0" y="495" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="523" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="523" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="523" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P5   J5 腕旋转</text>
+<text x="1373" y="577" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">06</text>
+<line x1="1422" y1="571" x2="1650" y2="571" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="571" x2="1980" y2="571" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="571" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="571" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="561" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="571" x2="1534.0" y2="571" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="554" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">F6  4 A</text>
+<text x="1593" y="561" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N009</text>
+<text x="1925" y="561" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N010</text>
+<rect x="1650.0" y="550" width="222" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="578" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="578" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="578" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">P6   J6 夹爪</text>
+<text x="1373" y="644" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">07</text>
+<line x1="1422" y1="638" x2="1650" y2="638" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="638" x2="1980" y2="638" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="638" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="638" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="628" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="638" x2="1534.0" y2="638" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="621" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">FA  2 A</text>
+<text x="1593" y="628" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N041</text>
+<text x="1925" y="628" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N061</text>
+<rect x="1650.0" y="617" width="222" height="42" rx="6" fill="#e6f0ff" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="645" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="645" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="645" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">A7   辅助支路 ↓</text>
+<text x="1373" y="703" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">08</text>
+<line x1="1422" y1="697" x2="1650" y2="697" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="697" x2="1980" y2="697" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="697" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="697" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="687" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="697" x2="1534.0" y2="697" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="680" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">FR1  10 A</text>
+<text x="1593" y="687" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N049</text>
+<text x="1925" y="687" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N069</text>
+<rect x="1650.0" y="676" width="222" height="42" rx="6" fill="#e8f6f3" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="704" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="704" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="704" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">BR1   回灌保护</text>
+<text x="1373" y="758" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">09</text>
+<line x1="1422" y1="752" x2="1650" y2="752" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="752" x2="1980" y2="752" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="752" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="752" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="742" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="752" x2="1534.0" y2="752" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="735" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">FR2  10 A</text>
+<text x="1593" y="742" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N050</text>
+<text x="1925" y="742" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N070</text>
+<rect x="1650.0" y="731" width="222" height="42" rx="6" fill="#e8f6f3" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="759" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="759" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="759" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">BR2   回灌保护</text>
+<text x="1373" y="813" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">10</text>
+<line x1="1422" y1="807" x2="1650" y2="807" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1872" y1="807" x2="1980" y2="807" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="807" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="807" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<rect x="1474.0" y="797" width="60" height="20" rx="1" fill="#ffffff" stroke="#152f45" stroke-width="2.5"/>
+<line x1="1474.0" y1="807" x2="1534.0" y2="807" stroke="#cf3339" stroke-width="3"/>
+<text x="1504" y="790" font-size="17" font-weight="700" text-anchor="middle" fill="#152f45">FR3  10 A</text>
+<text x="1593" y="797" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N051</text>
+<text x="1925" y="797" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N071</text>
+<rect x="1650.0" y="786" width="222" height="42" rx="6" fill="#e8f6f3" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1666.0" y="814" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1856.0" y="814" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1761" y="814" font-size="19" font-weight="600" text-anchor="middle" fill="#152f45">BR3   回灌保护</text>
+<text x="1373" y="852" font-size="16" font-weight="700" text-anchor="middle" fill="#435e73">11 / 12</text>
+<text x="1422" y="852" font-size="18" font-weight="500" text-anchor="start" fill="#435e73">预留空位，不装保险片，不接负载。</text>
+<line x1="1355" y1="870" x2="2040" y2="870" stroke="#c6d5de" stroke-width="1.5"/>
+<text x="1359" y="901" font-size="18" font-weight="600" text-anchor="start" fill="#152f45">P1–P6 仅共用 U2 的 D/S 信号线，舵机电源各自取自 PD。</text>
+<text x="1359" y="933" font-size="18" font-weight="600" text-anchor="start" fill="#00776f">BR1–3 独立并接，采用 Pololu #3778（1.50 Ω），各自校准。</text>
+</g>
+<g id="D"><title>A7 辅助支路</title>
+<rect x="1332" y="978" width="732" height="423" rx="15" fill="#ffffff" stroke="#c6d5de" stroke-width="1.6"/>
+<rect x="1352" y="993" width="36" height="34" rx="7" fill="#00776f" stroke="none" stroke-width="1.6"/>
+<text x="1370" y="1018" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff">D</text>
+<text x="1403" y="1019" font-size="24" font-weight="700" text-anchor="start" fill="#152f45">A7 辅助支路</text>
+<text x="2042" y="1017" font-size="17" font-weight="500" text-anchor="end" fill="#435e73">取自 PD 第 7 路  ·  FA 2 A</text>
+<line x1="1353" y1="1041" x2="2043" y2="1041" stroke="#c6d5de" stroke-width="1.4"/>
+<rect x="1382.0" y="1059" width="80" height="38" rx="6" fill="#fff3f2" stroke="#cf3339" stroke-width="2"/>
+<text x="1422" y="1085" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">A7+</text>
+<rect x="1940.0" y="1059" width="80" height="38" rx="6" fill="#eff5f8" stroke="#244660" stroke-width="2"/>
+<text x="1980" y="1085" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">A7−</text>
+<text x="1701" y="1085" font-size="18" font-weight="600" text-anchor="middle" fill="#435e73">各负载并联</text>
+<line x1="1422" y1="1097" x2="1422" y2="1360" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1980" y1="1097" x2="1980" y2="1360" stroke="#244660" stroke-width="3.5"/>
+<line x1="1422" y1="1134" x2="1533" y2="1134" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1869" y1="1134" x2="1980" y2="1134" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="1134" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="1134" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<text x="1479" y="1124" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N042</text>
+<text x="1925" y="1124" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N062</text>
+<rect x="1533.0" y="1113" width="336" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1549.0" y="1141" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1853.0" y="1141" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1701" y="1141" font-size="18" font-weight="600" text-anchor="middle" fill="#152f45">FAN   12 V 风扇</text>
+<line x1="1422" y1="1186" x2="1533" y2="1186" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1869" y1="1186" x2="1980" y2="1186" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="1186" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="1186" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<text x="1479" y="1176" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N043</text>
+<text x="1925" y="1176" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N063</text>
+<rect x="1533.0" y="1165" width="336" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1549.0" y="1193" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1853.0" y="1193" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1701" y="1193" font-size="18" font-weight="600" text-anchor="middle" fill="#152f45">U3   UBEC 输入 → 5 V 至 U1</text>
+<line x1="1422" y1="1238" x2="1533" y2="1238" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1869" y1="1238" x2="1980" y2="1238" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="1238" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="1238" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<text x="1479" y="1228" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N044</text>
+<text x="1925" y="1228" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N064</text>
+<rect x="1533.0" y="1217" width="336" height="42" rx="6" fill="#eff5f8" stroke="#8ba8b7" stroke-width="1.6"/>
+<text x="1549.0" y="1245" font-size="20" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1853.0" y="1245" font-size="20" font-weight="700" text-anchor="middle" fill="#244660">−</text>
+<text x="1701" y="1245" font-size="18" font-weight="600" text-anchor="middle" fill="#152f45">XU2   →   U2 直流电源口</text>
+<line x1="1422" y1="1308" x2="1533" y2="1308" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1869" y1="1308" x2="1980" y2="1308" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="1308" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="1308" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<text x="1479" y="1298" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N046</text>
+<text x="1925" y="1298" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N066</text>
+<line x1="1533" y1="1308" x2="1693" y2="1308" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1709" y1="1308" x2="1869" y2="1308" stroke="#244660" stroke-width="3.5"/>
+<line x1="1693" y1="1293" x2="1693" y2="1323" stroke="#152f45" stroke-width="4"/>
+<line x1="1709" y1="1293" x2="1709" y2="1323" stroke="#152f45" stroke-width="4"/>
+<text x="1608" y="1302" font-size="18" font-weight="700" text-anchor="middle" fill="#cf3339">+</text>
+<text x="1701" y="1287" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">C2   220 µF / 25 V</text>
+<line x1="1422" y1="1360" x2="1533" y2="1360" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1869" y1="1360" x2="1980" y2="1360" stroke="#244660" stroke-width="3.5"/>
+<circle cx="1422" cy="1360" r="6" stroke="#cf3339" stroke-width="2" fill="#cf3339"/>
+<circle cx="1980" cy="1360" r="6" stroke="#244660" stroke-width="2" fill="#244660"/>
+<text x="1479" y="1350" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N047</text>
+<text x="1925" y="1350" font-size="16" font-weight="600" text-anchor="middle" fill="#435e73">N067</text>
+<line x1="1533" y1="1360" x2="1693" y2="1360" stroke="#cf3339" stroke-width="3.5"/>
+<line x1="1709" y1="1360" x2="1869" y2="1360" stroke="#244660" stroke-width="3.5"/>
+<line x1="1693" y1="1345" x2="1693" y2="1375" stroke="#152f45" stroke-width="4"/>
+<line x1="1709" y1="1345" x2="1709" y2="1375" stroke="#152f45" stroke-width="4"/>
+<text x="1701" y="1339" font-size="17" font-weight="600" text-anchor="middle" fill="#152f45">C3   100 nF / 50 V</text>
+</g>
+<rect x="36" y="1212" width="1276" height="189" rx="14" fill="#fff4e4" stroke="#e9cb9c" stroke-width="1.6"/>
+<text x="65" y="1253" font-size="23" font-weight="700" text-anchor="start" fill="#9b4413">通电前待核实</text>
+<text x="65" y="1293" font-size="19" font-weight="600" text-anchor="start" fill="#152f45">01   FC 规格未定。按线圈吸合电流、UC 输入浪涌和线材核算，确认 K0 的容性合闸能力。</text>
+<text x="65" y="1332" font-size="19" font-weight="600" text-anchor="start" fill="#152f45">02   D0 只用同一支的 A → K，另一支两端分别绝缘。按实物核对螺柱、继电器底座和线圈极性。</text>
+<text x="65" y="1371" font-size="19" font-weight="600" text-anchor="start" fill="#152f45">03   ST 的 70 °C 为参考值，BR 阈值与脉冲承受能力待实测。SW1 只作使能，不能用作隔离或急停。</text>
+<text x="40" y="1452" font-size="18" font-weight="500" text-anchor="start" fill="#435e73">MiniArm Final   /   H2–E01      ·      对照整机 BOM、线束表及路径表      ·      图示为功能接线，端子位置以实物为准。</text>
+<text x="2060" y="1452" font-size="18" font-weight="700" text-anchor="end" fill="#435e73">A3    ·    1 / 1</text>
+</svg>

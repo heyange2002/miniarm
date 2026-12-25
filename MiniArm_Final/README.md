@@ -2,6 +2,16 @@
 
 打开 [整机装配与接线](MiniArm_Final.html)，从「整机」切换至「整机爆炸」可按关节查看组件。「底板固定」保留了 H2 机仓的局部剖视和固定孔位。点击「线束」可查看参考姿态的线路。模型供断电试装，未完成实物承载、电气或制动验证。
 
+[H2 电源仓电路接线图](MiniArm_Final_H2_Wiring.svg) · [A3 打印版](MiniArm_Final_H2_Wiring.pdf) · [高清图片](MiniArm_Final_H2_Wiring.png)
+
+图中 N 号对应[路径表](MiniArm_Final_Routes.csv)的供电与启停线段。N013–N031 为舵机信号和主控连接，另见[线束表](MiniArm_Final_Harness.csv)。图纸用于断电核线，FC 规格、D0 脚位、K0 合闸能力和 [BR1–3 模块](https://www.pololu.com/product/3778)的标定仍需确认。
+
+[PS1 桌面供电整机接线图](MiniArm_Final_PS1_Wiring.svg) · [A2 打印版](MiniArm_Final_PS1_Wiring.pdf) · [高清图片](MiniArm_Final_PS1_Wiring.png)
+
+PS1 图覆盖交流插座、封闭适配器、H1–H4、主控和六台舵机，使用路径表中 81 个非电池线号。U2 逻辑地按线束表接入 XU1.2，路径表未单列这条短接线。
+
+**制线前核对 U2 串口。** 旧表及交互图中 N028、N030 的 U2 端与[微雪 25514 接线说明](https://docs.waveshare.com/Bus_Servo_Adapter_A/Product-Wiring-Example)冲突。新图按该板 A 位丝印绘制，XU1.3 将 GPIO17 TX 接到 U2 TX，XU1.4 将 GPIO16 RX 接到 U2 RX。实物版次、跳帽、逻辑电平与腔号确认前请勿制线。U1 引脚及供电方式见[乐鑫 DevKitC V4 说明](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)。
+
 ![MiniArm Final 整机爆炸示意](Exploded.png)
 
 ## 设计基准

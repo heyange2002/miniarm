@@ -184,6 +184,13 @@ def viewer(text, models, wires, plan, bom, harness):
     text=text.replace('MiniArm_V3S_',NAME+'_').replace('>V3S</text>','>H2</text>')
     text=text.replace('<nav><a href="#three">','''<nav><a href="../MiniArm_Studio/MiniArm_Studio.html">运动控制台</a><a href="../MiniArm_V4/MiniArm_V4.html">抓取与快拆</a><a href="#three">''',1)
     text=text.replace('<div id="three">','''<div id="three"><div style="padding:10px 15px;background:#e5f4f1;color:#155853"><b>整机合并版</b>　H2 底仓 · 后置肩座 · 大臂 220 mm · 小臂 240 mm · 腕端横销快拆　<a href="MiniArm_Final_BOM.csv" download>整机 BOM ↓</a>　<a href="MiniArm_Final_Prints.csv" download>试配清单 ↓</a></div>''')
+    text=text.replace('<button onclick="window.print()">打印图与表</button>',
+                      '<a href="MiniArm_Final_PS1_Wiring.svg" target="_blank" rel="noopener" style="color:#006c62;font-weight:700">PS1 整机接线图 ↗</a><a href="MiniArm_Final_PS1_Wiring.pdf" download style="color:#006c62">A2 PDF ↓</a>'
+                      '<a href="MiniArm_Final_H2_Wiring.svg" target="_blank" rel="noopener" style="color:#006c62;font-weight:700">H2 电路接线图 ↗</a><a href="MiniArm_Final_H2_Wiring.pdf" download style="color:#006c62">A3 PDF ↓</a>'
+                      '<button onclick="window.print()">打印图与表</button>', 1)
+    text=text.replace('<button id="enlarge">放大图纸</button></div>',
+                      '<button id="enlarge">放大图纸</button></div>'
+                      '<p class="note" style="flex-basis:100%"><b>PS1 串口核对</b>　旧图和线束表中 N028、N030 的 U2 端与微雪 25514 说明冲突。PS1 新图按 A 位 TX 接 TX、RX 接 RX 绘制，制线前须核对实物版本和电平。</p>', 1)
     text=text.replace('hasWire=[0,4,5].includes(i)','hasWire=[4,5].includes(i)')
     text=text.replace('setOptions();fit();rxSwitch(0,.85,"all");','setOptions();fit();go(0);')
     text=text.replace('[0,0,116],[.56,1,.47],565,555','[-110,0,96],[-.42,1,.4],580,688')
