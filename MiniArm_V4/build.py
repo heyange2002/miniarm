@@ -5,6 +5,9 @@ import json
 import sys
 from collections import defaultdict
 
+import quick_change
+import kit
+import simulation_export
 import mujoco as mj
 import numpy as np
 
@@ -20,18 +23,24 @@ def encode(array, dtype):
     return base64.b64encode(np.asarray(array, dtype=dtype).tobytes()).decode()
 
 
-def meshes(*, studio=False):
+def meshes():
     batches = defaultdict(list)
-    # Exterior components only. No wiring from the shorter V3S arm.
-    for index in [*range(314), *range(356, 440), 564, 565, 566, 567, 571, 572, 573]:
+    # Same H2 interior and arm as the assembled kit. Static wire paths
+    # belong only in the installation view, never on moving joints.
+    for index, mesh in enumerate(scene["meshes"]):
+        if mesh["name"].startswith(("WS_", "N0")):
+            continue
+        if index in (289, 313):  # old solid flange and spacer
+            continue
         group, vertices, faces, material = part(index)
-        # The standalone replay holds J5 at zero. Studio needs the wrist
-        # housing and yoke separated from the rotating flange and fingers.
-        if studio and (index == 244 or 249 <= index <= 265 or
-                       267 <= index <= 288 or 412 <= index <= 425):
+        if index == 266:
+            group = "receiver"  # J5 horn stays on the wrist during removal
+        elif index == 244 or 249 <= index <= 265 or 267 <= index <= 288 or 412 <= index <= 425:
             group = "wrist"
         rgb = scene["materials"][material]["pbrMetallicRoughness"]["baseColorFactor"][:3]
         color = "#" + "".join(f"{round(255*c):02x}" for c in rgb)
+        batches[group, color].append((vertices, faces))
+    for group, color, vertices, faces in quick_change.meshes():
         batches[group, color].append((vertices, faces))
     items = []
     for (group, color), parts in batches.items():
@@ -85,24 +94,25 @@ def verify():
     print("Tip minimum, block gap at 6 and 8 s (mm)",
           min(f["tip"] for f in frames), frames[300]["gap"], frames[-1]["gap"])
     print("Open-grip control stayed on table")
-    return dict(upper=UPPER, fore=FORE, shoulder=SHOULDER.tolist(), target=TARGET,
+    return dict(change=quick_change.verify(), upper=UPPER, fore=FORE, shoulder=SHOULDER.tolist(), target=TARGET,
                 scan=clearance.round(5).tolist(), frames=frames, version=mj.__version__)
 
 
-def studio_rig(data):
-    payload = dict(data, packed=meshes(studio=True))
+def studio_rig(data, packed):
+    payload = dict(data, packed=packed)
     script = "const v4 = " + json.dumps(payload, separators=(",", ":")) + ";\n"
     (ROOT / "studio-rig.js").write_text(script, encoding="utf-8")
 
 
-def bundle(data):
+def bundle(data, packed):
     console = ROOT.parent / "MiniArm_Studio" / "console"
     license_text = (console / "THREE-LICENSE.txt").read_text(encoding="utf-8")
     three = (console / "three.min.js").read_text(encoding="utf-8")
     code = (ROOT / "viewer.js").read_text(encoding="utf-8")
     page = (ROOT / "viewer.template").read_text(encoding="utf-8")
+    change = (ROOT / "quickview.js").read_text(encoding="utf-8")
     scripts = [f"/*{license_text}*/\n{three}", "const result=" + json.dumps(data) + ";",
-               "const packed='" + meshes() + "';", code]
+               "const packed='" + packed + "';", change, code]
     script = "\n".join(scripts).replace("</script>", "<\\/script>")
     output = page.replace("<!-- viewer -->", "<script>" + script + "</script>")
     (ROOT / "MiniArm_V4.html").write_text(output, encoding="utf-8")
@@ -110,5 +120,11 @@ def bundle(data):
 
 if __name__ == "__main__":
     results = verify()
-    bundle(results)
-    studio_rig(results)
+    quick_change.export_stl()
+    packed = meshes()
+    bundle(results, packed)
+    studio_rig(results, packed)
+    kit.generate()
+    simulation_export.generate(packed)
+    import subprocess
+    subprocess.run([sys.executable, str(ROOT.parent/'MiniArm_Studio'/'make_console.py')], check=True)

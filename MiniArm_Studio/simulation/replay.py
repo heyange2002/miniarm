@@ -5,7 +5,7 @@ import numpy as np, mujoco as mj
 from fence import require_path
 root=Path(__file__).resolve().parent
 speed=np.array([15,8,10,12,18,6.])
-def parse(path,limits):
+def parse(path,limits,v4=True):
     start=np.zeros(6)
     for line,text in enumerate(path.read_text(encoding="utf-8-sig").splitlines(),1):
         fields=text.partition("#")[0].split()
@@ -16,17 +16,18 @@ def parse(path,limits):
         if not 100<=t<=60000:raise ValueError(f'line {line}: duration')
         end=start if op=='WAIT' else np.array(list(map(float,fields)))
         if not np.isfinite(end).all() or (end<limits[:,0]).any() or (end>limits[:,1]).any() or not np.allclose(np.round(end,1),end,rtol=0,atol=1e-9):raise ValueError(f'line {line}: limits')
-        require_path(start,end,line=line)
+        require_path(start,end,line=line,v4=v4)
         yield line,op,start,end,max(t/1000,max(abs(end-start)/speed))
         start=end
 def execute(model,script,scale,viewer=None,d=None):
     if d is None:d=mj.MjData(model)
     dt=model.opt.timestep
-    moves=list(parse(script,model.actuator_ctrlrange))
+    v4=model.names.split(b"\0",1)[0]==b"MiniArm Final"
+    moves=list(parse(script,model.actuator_ctrlrange,v4))
     if not 1<=len(moves)<=256 or sum(x[4] for x in moves)>600:raise ValueError('program size')
     records=[]
     previous=np.degrees(d.qpos[:6])
-    require_path(previous,moves[0][2])
+    require_path(previous,moves[0][2],v4=v4)
     start=time.monotonic()
     for line,op,a,b,dur in moves:
         steps=int(np.ceil(dur/scale/dt))
@@ -35,7 +36,7 @@ def execute(model,script,scale,viewer=None,d=None):
             d.ctrl[:]=a+(b-a)*min(1,(i+1)/steps)
             mj.mj_step(model,d)
             actual=np.degrees(d.qpos[:6])
-            require_path(previous,actual,line=line)
+            require_path(previous,actual,line=line,v4=v4)
             previous=actual
             if viewer and i%8==0:
                 if not viewer.is_running():return records
@@ -48,8 +49,7 @@ def execute(model,script,scale,viewer=None,d=None):
         mj.mj_forward(model,d)
         records.append(dict(line=line,op=op,t=round(d.time,4),target=b.tolist(),joints_deg=np.degrees(d.qpos).round(4).tolist(),tcp_mm=(d.site('TCP').xpos*1000).round(3).tolist()))
     return records
-def verify():
-    m=mj.MjModel.from_xml_path(str(root/'MiniArm_V3S.xml'))
+def verify(m):
     results=[]
     for a in [[0]*6,[15,10,-20,-20,15,-10],[-20,-25,10,5,-10,-5],[18,10,-18,-12,12,-7]]:
         d=mj.MjData(m);d.ctrl[:]=a
@@ -62,18 +62,20 @@ def verify():
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('file',type=Path,nargs='?',default=root.parent/'demo.arm')
+    cli.add_argument('--legacy-v3s',action='store_true',help='use the original short-arm bench')
     cli.add_argument('--view',action='store_true')
     cli.add_argument('--speed',type=float,default=.7)
     cli.add_argument('--out',type=Path)
     opt=cli.parse_args()
     if not .1<=opt.speed<=1:cli.error('speed .1 to 1')
-    m=mj.MjModel.from_xml_path(str(root/'MiniArm_V3S.xml'))
+    design='MiniArm_V3S' if opt.legacy_v3s else 'MiniArm_Final'
+    m=mj.MjModel.from_xml_path(str(root/(design+'.xml')))
     if opt.view:
         import mujoco.viewer
         d=mj.MjData(m)
         with mujoco.viewer.launch_passive(m,d) as viewer:
             records=execute(m,opt.file,opt.speed,viewer,d)
     else:records=execute(m,opt.file,opt.speed)
-    data=json.dumps(dict(mujoco=mj.__version__,nq=m.nq,nu=m.nu,poses=verify(),program=records),indent=2)
+    data=json.dumps(dict(model=design,mujoco=mj.__version__,nq=m.nq,nu=m.nu,poses=verify(m),program=records),indent=2)
     if opt.out:opt.out.write_text(data,encoding='utf-8')
     else:print(data)

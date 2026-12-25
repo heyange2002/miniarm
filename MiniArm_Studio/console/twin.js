@@ -14,7 +14,8 @@ const twin=(()=>{
   {k:'left',p:5,l:[18,-16,-136],a:[-1,0,0],src:5},
   {k:'right',p:5,l:[18,16,-136],a:[1,0,0],src:5},
   {k:'input',p:1,l:[58.44612108,0,0],a:pitch,src:1,mul:3},
-  {k:'elbowInput',p:2,l:[v4.upper-52.75037754,0,0],a:pitch,src:2,mul:2}
+  {k:'elbowInput',p:2,l:[v4.upper-52.75037754,0,0],a:pitch,src:2,mul:2},
+  ...['receiver','shoe','pin','detent'].map(k=>({k,p:5,l:[0,0,0]}))
  ];
  function assemble(links){
   const nodes=links.map(()=>new T.Group());
@@ -87,7 +88,7 @@ const twin=(()=>{
   if(changed){
    prev=a.slice();previousSample=sample;
    links.forEach(({a:axis,src,mul=1,offset=0,k},i)=>{
-    if(!i)return;
+    if(!i||!axis)return;
     const value=sample&&k==='right'?sample.q[4]:a[src];
     g[i].quaternion.setFromAxisAngle(V(...axis),(offset+value*mul)*D);
    });
@@ -113,12 +114,18 @@ const twin=(()=>{
   models.V3S[0].visible=!isV4;models.V4[0].visible=block.visible=isV4;
   floor.position.z=isV4?114:0;
   tcp.set(...(isV4?[28,0,-192]:TCP));
-  if(!fallback)$('modelInfo').textContent=isV4?'V4 / 220 + 240 mm':'V3S / 5 轴 + 夹爪';
+  if(!fallback)$('modelInfo').textContent=isV4?'Final / 220 + 240 mm':'V3S / 5 轴 + 夹爪';
   prev=[];dots=[];track.visible=false;home();
  }
  $('orbit').onclick=()=>home();$('front').onclick=()=>home(isV4?Math.PI/2:-Math.PI/2,0);$('over').onclick=()=>{home(isV4?Math.PI/2:-Math.PI/2,1.5707);zoom=isV4?1:1.25;redraw()};
  $('plus').onclick=()=>scale(1.15);$('minus').onclick=()=>scale(.88);
  $('trail').onclick=()=>{show=!show;$('trail').classList.toggle('on',show);dots=[];track.visible=false;dirty=true};
  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('view').requestFullscreen().catch(()=>{});
- select('V4');init();return {frame,select,clear(){track.visible=false;dots=[];dirty=true},tcp:()=>g[5].localToWorld(tcp.clone()).toArray()}
+ const change=quickView(v4.change);
+ function showChange(){
+  if(!loaded||fallback||!isV4)return false;
+  change.show(Object.fromEntries(longRig.map(({k},i)=>[k,models.V4[i]])));
+  return true;
+ }
+ select('V4');init();return {frame,select,showChange,clear(){track.visible=false;dots=[];dirty=true},tcp:()=>g[5].localToWorld(tcp.clone()).toArray()}
 })();

@@ -3,6 +3,13 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os,json
 root=Path(__file__).resolve().parent
+def compare_tcp(t,filename):
+    poses=json.loads((root/filename).read_text())['poses']
+    for x in poses:
+        tcp=t.evaluate("a=>{twin.frame(a);return twin.tcp()}",x['q'])
+        delta=max(abs(v-w) for v,w in zip(tcp,x['tcp']))
+        print('TCP error mm',round(delta,6),flush=True);assert delta<.025
+
 def run(t):
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
@@ -16,6 +23,19 @@ def run(t):
     t.goto(os.environ.get('APP',(root.parent/'MiniArm_Studio.html').as_uri()))
     t.wait_for_function("document.getElementById('xyz').innerText.includes('284.9')")
     assert t.input_value('#model') == 'V4'
+    compare_tcp(t,"final.json")
+    # The detachable gripper is inspected separately from the moving twin.
+    tcp_before=t.evaluate('()=>{twin.frame(q);return twin.tcp()}')
+    t.click('#quickChange')
+    t.wait_for_selector('#quickDialog[open] canvas')
+    t.click('#quickFocus')
+    t.locator('#quickSeek').evaluate("e=>{e.value=200;e.dispatchEvent(new Event('input'))}")
+    assert t.inner_text('#quickStatus') == '夹爪已分离'
+    t.click('#quickPlay')
+    t.wait_for_function("document.getElementById('quickSeek').value==='0'")
+    t.keyboard.press('Escape')
+    assert t.is_hidden('#quickDialog') and not t.evaluate('locked')
+    assert tcp_before==t.evaluate('twin.tcp()')
     # Per-model simulation preferences affect preflight, survive reload and reset.
     t.click('#openFence')
     t.fill('#floorLimit','0')
@@ -75,11 +95,8 @@ def run(t):
     assert '49.91 mm' in t.inner_text('#jogHint')
     t.select_option('#model','V3S')
     t.wait_for_function("document.getElementById('xyz').innerText.includes('161')")
-    poses=json.load(open(root/'mujoco.json'))['poses']
-    for x in poses:
-        tcp=t.evaluate("a=>{twin.frame(a);return twin.tcp()}",x['q'])
-        delta=max(abs(v-w) for v,w in zip(tcp,x['tcp']))
-        print('TCP error mm',round(delta,6),flush=True);assert delta<.025
+    assert t.is_hidden('#quickChange')
+    compare_tcp(t,'mujoco.json')
     t.click('#demo');t.wait_for_function('q[0]>.3')
     t.click('#stop');t.wait_for_function('locked && !job')
     t.click('#unlock')

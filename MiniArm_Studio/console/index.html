@@ -1,15 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniArm Studio · V4 / V3S 运动控制台</title>
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniArm Studio · Final 运动控制台</title>
 <link rel="stylesheet" href="studio.css">
 <body>
-<header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#df403c"/><path d="M9 31H26M15 30L24 20 17 10 10 14M7 12l3 2 1 4" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/><g fill="white" stroke="#df403c" stroke-width="1.4"><circle cx="24" cy="20" r="4.8"/><circle cx="17" cy="10" r="4.1"/></g></svg><strong>MiniArm <span>Studio</span></strong><select id="model" aria-label="机械臂型号"><option value="V4">V4 长臂</option><option value="V3S">V3S</option></select></div>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#df403c"/><path d="M9 31H26M15 30L24 20 17 10 10 14M7 12l3 2 1 4" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/><g fill="white" stroke="#df403c" stroke-width="1.4"><circle cx="24" cy="20" r="4.8"/><circle cx="17" cy="10" r="4.1"/></g></svg><strong>MiniArm <span>Studio</span></strong><select id="model" aria-label="机械臂型号"><option value="V4">Final 整机</option><option value="V3S">V3S 旧版</option></select></div>
 <div class="row actions"><button id="guide">使用说明</button><button id="connect" class="black">连接开发板</button><button id="stop" class="red"><i></i>停止 <small>ESC</small></button></div></header>
 <main>
 <div class="strip"><div class="row"><span class="chip" id="source">● &nbsp;本地仿真</span><span id="phase">就绪</span><span class="sep"></span><span id="bus">6 个虚拟关节</span><span id="padstate">手柄未接入</span></div>
-<div class="row"><span id="owner">仿真控制</span><button id="openFence" aria-haspopup="dialog">围栏设置</button><button id="claim" hidden>申请控制</button><button id="unlock" hidden>复位停止</button></div></div>
+<div class="row"><span id="owner">仿真控制</span><button id="quickChange" aria-haspopup="dialog">腕端快拆</button><button id="openFence" aria-haspopup="dialog">围栏设置</button><button id="claim" hidden>申请控制</button><button id="unlock" hidden>复位停止</button></div></div>
 <div class="workspace">
 <div class="col"><section class="view" id="view">
 <div id="stage"></div>
-<div class="top"><div><div class="viewtitle"><b>数字孪生</b> <small id="modelInfo">V4 / 220 + 240 mm</small></div><div id="dataSource">本地运动学 · 非实机反馈</div></div>
+<div class="top"><div><div class="viewtitle"><b>数字孪生</b> <small id="modelInfo">Final / 220 + 240 mm</small></div><div id="dataSource">本地运动学 · 非实机反馈</div></div>
 <div class="row tools"><button id="orbit" title="恢复默认视角">复位视角</button><button id="front">正视</button><button id="over">俯视</button><button id="trail">轨迹</button><button id="full" aria-label="全屏" title="全屏">⛶</button></div></div>
 <div id="tip" hidden></div>
 <div class="coords"><b>TCP</b><span id="xyz">—</span><small>mm</small></div>
@@ -79,12 +79,12 @@
 <div class="row"><button type="button" id="defaultFence">恢复默认</button><button type="button" id="closeFence">取消</button><button class="accent" id="saveFence">应用设置</button></div>
 </form></dialog>
 <dialog id="help"><div class="row apart"><h2>开始使用</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
-<h3>01　先在本地仿真</h3><p>拖动画面旋转，右键拖动平移，滚轮缩放。左上角可切换 V4 和 V3S。V4 以桌面为零高，TCP 取夹指间的工具参考点。桌面抓取回放使用独立版的 MuJoCo 数据。肩部间隙按最接近的 J2 采样角显示。手动调整和动作编程只计算运动学。V3S 以控制仓底面为零高。</p>
-<h3>安全围栏</h3><p>运行前检查整段路径，运动时预测桌面及本体干涉。触发后保持停止，先核对原因，再点「复位停止」并重新规划动作。通过「围栏设置」调整仿真余量。V4 桌面默认 1 mm，本体默认 2 mm。V3S 默认均为 5 mm，串口模式固定使用板端默认值。余量仅适用于被检查的包围盒，未计入线束、负载形变及外部物体。</p>
+<h3>01　先在本地仿真</h3><p>拖动画面旋转，右键拖动平移，滚轮缩放。默认打开 Final 整机，可切换 V3S 兼容模式。Final 以桌面为零高，TCP 取夹指间的工具参考点。桌面抓取回放使用独立版的 MuJoCo 数据。肩部间隙按最接近的 J2 采样角显示。手动调整和动作编程只计算运动学。V3S 以控制仓底面为零高。</p>
+<h3>安全围栏</h3><p>运行前检查整段路径，运动时预测桌面及本体干涉。触发后保持停止，先核对原因，再点「复位停止」并重新规划动作。通过「围栏设置」调整仿真余量。Final 桌面默认 1 mm，本体默认 2 mm。V3S 默认均为 5 mm，串口模式固定使用板端默认值。余量仅适用于被检查的包围盒，未计入线束、负载形变及外部物体。</p>
 <h3>02　连接 ESP32</h3><p>开发板使用 V3S 模型及独立程序草稿。先刷入项目内的监看固件。使用桌面 Chrome 或 Edge，通过 USB 串口连接。USB 与 5V 引脚不可同时给主板供电，插拔和刷写前先支撑臂身并切断动力。打开串口可能重启开发板。</p>
 <h3>03　验证反馈与手柄</h3><p>确认 1–6 号位置舵机与方向，支撑关节后标定。手柄页开放配对并绑定，观察各通道后再启用运动版。只读版不会发送位置命令。</p>
 <h3>04　独立遥控</h3><p>运动版上电后保持摇杆居中，按住 LB + RB 1.5 秒，松开两键，单独按住 LB 才能移动。B 锁停，双菜单键按 2 秒退回待机。以反馈中的逻辑键为准。</p>
 <p>界面只在收到六轴有效反馈及已标定时更新实机姿态。没有位置传感器的连杆和夹指由传动关系推算。</p></dialog>
 <div id="toast" hidden></div>
-<script src="three.min.js"></script><script src="rig.js"></script><script src="../../MiniArm_V4/studio-rig.js"></script><script src="twin.js"></script><script src="fence-wasm.js"></script><script src="fence.js"></script><script src="studio.js"></script>
+<script src="three.min.js"></script><script src="rig.js"></script><script src="../../MiniArm_V4/studio-rig.js"></script><script src="../../MiniArm_V4/quickview.js"></script><script src="twin.js"></script><script src="fence-wasm.js"></script><script src="fence.js"></script><script src="studio.js"></script>
 </body></html>

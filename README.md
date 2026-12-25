@@ -1,39 +1,23 @@
-# MiniArm
+# MiniArm Final
 
-MiniArm 是一个桌面机械臂项目，包含可 3D 打印的底座与控制仓、供电及线束设计、ESP32 控制固件、浏览器控制台和 MuJoCo 仿真模型。
+MiniArm Final 将 H2 底仓、ESP32 控制仓、后置肩座、长臂和腕端快拆合并为一套桌面机械臂设计。大臂 220 mm，小臂 240 mm，肩轴离桌 266 mm。J6 夹爪可整体侧滑拆下，腕部保留在小臂上。
 
-当前版本由 **MiniArm V3S 硬件套件**和 **MiniArm Studio 0.1.0** 组成，支持从结构装配、关节运动仿真到手柄遥控、动作示教与串口调试的开发流程。
+**[打开整机装配图](MiniArm_Final/MiniArm_Final.html) · [整机 BOM](MiniArm_Final/MiniArm_Final_BOM.csv) · [运动控制台](MiniArm_Studio/MiniArm_Studio.html) · [专项仿真](MiniArm_V4/MiniArm_V4.html)**
 
-> **开发状态**：V3S 硬件目前处于断电试装阶段，Studio 处于台架开发阶段。已完成模型检查、固件编译及部分软件测试，尚未完成实机联调、电气和负载验证。
+当前交付用于断电试配和软件仿真。整机承载、稳固性、线束动态净空、供电保护、温升、绝缘和制动距离均需实物验证。串口模式保留原 V3S 兼容台架。
 
-## 项目组成
+![MiniArm Final 整机装配](MiniArm_Final/Assembly.png)
 
-| 模块 | 内容 | 使用文档 |
-| --- | --- | --- |
-| [MiniArm V3S Kit](MiniArm_V3S_Kit/) | 3D 打印件、三维装配模型、电气选型、采购清单及走线资料 | [硬件套件说明](MiniArm_V3S_Kit/README.txt) |
-| [MiniArm Studio](MiniArm_Studio/) | 浏览器数字孪生、ESP32 固件、蓝牙手柄遥控、动作编程及 MuJoCo 仿真 | [Studio 使用指南](MiniArm_Studio/README.md) |
+## 统一交付
 
-## 硬件设计
-
-- 底座及控制仓外形为 340 × 340 × 90 mm，V3S 采用 H2 单层电源仓设计。
-- 主控为 ESP32-DevKitC-32E，通过总线适配器连接 6 台飞特 STS3215-C018 舵机。
-- 机械臂由 J1 底座回转、J2 肩、J3 肘、J4 腕俯仰、J5 腕旋转及 J6 联动夹爪组成。
-- 提供桌面直流适配器和成品电池包两种供电设计方案，择一使用。
-- 提供合拢与爆炸三维模型，以及用于底座和控制仓的 STL、3MF 打印文件。臂部沿用原结构设计，当前套件未包含臂部打印文件。
-
-![MiniArm V3S 底板安装定位图](MiniArm_V3S_Kit/MiniArm_V3S_Mount.png)
-
-### 硬件资料
-
-| 文件 | 用途 |
+| 资料 | 文件 |
 | --- | --- |
-| [MiniArm_V3S.html](MiniArm_V3S_Kit/MiniArm_V3S.html) | 交互式装配视图、爆炸图、固定结构及整机走线 |
-| [合拢 GLB](MiniArm_V3S_Kit/MiniArm_V3S.glb) / [爆炸 GLB](MiniArm_V3S_Kit/MiniArm_V3S_Exploded.glb) | 三维模型参考 |
-| [STL](MiniArm_V3S_Kit/STL/) / [3MF](MiniArm_V3S_Kit/3MF/) | 底座及控制仓打印文件，任选一套 |
-| [BOM](MiniArm_V3S_Kit/MiniArm_V3S_BOM.csv) | 器件型号、数量及采购验收要求 |
-| [Harness](MiniArm_V3S_Kit/MiniArm_V3S_Harness.csv) / [Routes](MiniArm_V3S_Kit/MiniArm_V3S_Routes.csv) | 线束清单及走线路径 |
-| [Holes](MiniArm_V3S_Kit/MiniArm_V3S_Holes.csv) | 底板精确孔位及固定槽 |
-| [Changes](MiniArm_V3S_Kit/MiniArm_V3S_Changes.csv) | 电气方案变更记录 |
+| 整机套件 | [装配与试配说明](MiniArm_Final/README.md) · [合拢 GLB](MiniArm_Final/MiniArm_Final.glb) · [爆炸 GLB](MiniArm_Final/MiniArm_Final_Exploded.glb) |
+| 结构试配 | [用量表](MiniArm_Final/MiniArm_Final_Prints.csv) · [STL](MiniArm_Final/STL/) · [3MF](MiniArm_Final/3MF/) |
+| 电气和底仓 | [线束](MiniArm_Final/MiniArm_Final_Harness.csv) · [路径](MiniArm_Final/MiniArm_Final_Routes.csv) · [孔位](MiniArm_Final/MiniArm_Final_Holes.csv) · [定位图](MiniArm_Final/MiniArm_Final_Mount.png) |
+| 仿真 | [整臂 XML](MiniArm_Studio/simulation/MiniArm_Final.xml) · [肩部扫描和夹爪接触测试](MiniArm_V4/README.md) · [Studio 指南](MiniArm_Studio/README.md) |
+
+MiniArm_Final 是备料和装配入口。MiniArm_V4 存放几何生成器与专项仿真，MiniArm_V3S_Kit 保留原始数据及旧版兼容资料。备料只需使用整机 BOM。更新几何后按 [整机套件说明](MiniArm_Final/README.md#仿真和复核) 重新生成全部交付。
 
 ## MiniArm Studio
 
@@ -56,13 +40,13 @@ cd miniarm
 
 ### 2. 查看结构与体验离线仿真
 
-1. 使用桌面浏览器打开本地的 [MiniArm_V3S.html](MiniArm_V3S_Kit/MiniArm_V3S.html)，查看整机、爆炸图和底板固定结构。
+1. 使用桌面浏览器打开本地的 [MiniArm_Final.html](MiniArm_Final/MiniArm_Final.html)，查看整机、爆炸图和底板固定结构。
 2. 使用桌面 Chrome 或 Edge 打开本地的 [MiniArm_Studio.html](MiniArm_Studio/MiniArm_Studio.html)。
-3. 点击「运行仿真示例」，体验关节控制、轨迹观察和动作编程。此流程无需连接机械臂。
+3. 点击「播放桌面抓取」或「腕端快拆」，体验关节控制、轨迹观察和动作编程。此流程无需连接机械臂。
 
 ### 3. 运行 MuJoCo 仿真
 
-在已安装 Python 的环境中执行：
+在已安装 Python 的环境中执行以下命令。
 
 ```bash
 cd MiniArm_Studio
@@ -70,7 +54,7 @@ python -m pip install -r simulation/requirements.txt
 python simulation/replay.py --out report.json
 ```
 
-打开交互式仿真窗口：
+打开交互式仿真窗口可使用以下命令。
 
 ```bash
 python simulation/replay.py demo.arm --view --speed 0.7
@@ -80,42 +64,15 @@ macOS 使用 `mjpython` 启动交互窗口。示例程序见 [demo.arm](MiniArm_
 
 ### 4. 开发 ESP32 固件
 
-固件入口为 [MiniArm.ino](MiniArm_Studio/firmware/MiniArm/MiniArm.ino)，使用 Arduino ESP32 和 Bluepad32 开发环境。默认 `MA_MOTION=0`，仅进行监看、标定及手柄配对，不发送舵机位置指令。
+现有串口固件和实机标定仅支持 V3S 旧台架。Final 使用本地仿真，不要把短臂的标定和围栏用于长臂。固件入口为 [MiniArm.ino](MiniArm_Studio/firmware/MiniArm/MiniArm.ino)，使用 Arduino ESP32 和 Bluepad32 开发环境。默认 `MA_MOTION=0`，仅进行监看、标定及手柄配对，不发送舵机位置指令。
 
 开发板包安装、串口接线、编译、配对及实机标定步骤见 [Studio 使用指南](MiniArm_Studio/README.md)。串口指令和反馈字段见 [通信协议](MiniArm_Studio/firmware/PROTOCOL.md)。
 
-## 目录结构
+## 验证范围
 
-```text
-miniarm/
-├── MiniArm_V3S_Kit/           # V3S 硬件设计与装配资料
-│   ├── STL/                  # STL 打印模型
-│   ├── 3MF/                  # 3MF 逐盘打印模型
-│   ├── MiniArm_V3S.html        # 交互式装配说明
-│   └── README.txt            # 打印、装配及验证说明
-├── MiniArm_Studio/            # 控制与仿真软件
-│   ├── MiniArm_Studio.html     # 独立离线控制台
-│   ├── console/              # 浏览器控制台源码
-│   ├── firmware/             # ESP32 固件及串口协议
-│   ├── simulation/           # MuJoCo 模型与回放脚本
-│   ├── tests/                # 测试源码与验证记录
-│   ├── make_console.py        # 控制台生成脚本
-│   ├── demo.arm              # 示例动作程序
-│   └── README.md             # 软件使用指南
-├── LICENSE
-└── README.md
-```
+已回读两份整机 GLB、49 种 STL 和对应 3MF，核对装配网页与 BOM、线束清单。两种试片不装入整机。桌面抓取采用 20 mm、10 g 的方块，中心距底座外沿 200 mm，回放结束时离桌 49.91 mm。该结果限于指定摩擦条件和夹爪接触模型。
 
-## 验证状态
-
-- 硬件套件已检查 23 种 STL、逐盘 3MF 和底板孔槽。
-- 固件监看版与运动版均有交叉编译记录，并通过替身控制器测试。
-- 浏览器已使用虚拟串口进行测试，MuJoCo 已完成示例回放和姿态对比。
-- 实机试装、真实蓝牙配对、总线时序、负载、碰撞、温升、绝缘及电气保护仍待验证。
-
-测试命令及历史验证记录见 [Studio 测试说明](MiniArm_Studio/tests/README.md) 和 [tests 目录](MiniArm_Studio/tests/)。
-
-**安全提示**：当前硬件仅供断电试装。应完成供电、绝缘、散热、线束、负载和独立硬件急停验证，并按 Studio 指南完成标定后，才开展实机运动测试。软件停止仅阻止后续轨迹指令，无法切断动力。
+[可复查测试](MiniArm_Studio/tests/README.md) 包括仿真姿态对照、虚拟串口和控制器替身测试，未进行实机联调。
 
 ## 许可证
 

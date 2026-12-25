@@ -95,7 +95,9 @@ function frame() {
     rotate(groups.input, advance(shoulder, 0, 58.44612108), 3*j2);
     rotate(groups.elbowInput, advance(elbow, a, -52.75037754), a + 2*j3);
     rotate(groups.fore, elbow, b);
-    rotate(groups.tool, wrist, b + 67 + j4 - 270);
+    for (const key of ["wrist", "tool", "receiver", "shoe", "pin", "detent"]) {
+        rotate(groups[key], wrist, b + 67 + j4 - 270);
+    }
     for (const [group, side, angle] of [[groups.left, -1, left], [groups.right, 1, right]]) {
         group.position.copy(wrist).add(vec(18, side*16, -136));
         group.rotation.x = side * angle * rad;
@@ -136,7 +138,7 @@ function mode(isScan) {
     el("focus").textContent = scan ? "传动特写" : "夹爪特写";
     el("marks").innerHTML = (scan ? ["−45°", "0°", "+45°"] : ["0 s","2 s","4 s","6 s","8 s"])
         .map(text => "<span>" + text + "</span>").join("");
-    for (const obj of [cube, dim, grid, shadow, groups.base, groups.fore, groups.tool, groups.left, groups.right]) {
+    for (const obj of [cube, dim, grid, shadow, groups.base, groups.fore, groups.wrist, groups.receiver, groups.shoe, groups.pin, groups.detent, groups.tool, groups.left, groups.right]) {
         obj.visible = !scan;
     }
     view("home");
@@ -240,6 +242,12 @@ async function init() {
     const gaps = names.map((_, i) => Math.min(...result.scan.map(row => row[i+1])));
     el("minGap").textContent = mm(Math.min(...gaps));
     el("pairs").innerHTML = names.map((name,i) => '<div class="row">' + name + '<b>' + mm(gaps[i]) + '</b></div>').join("");
+    const change = quickView(result.change);
+    el("quickChange").onclick = () => {
+        pause();
+        change.show(groups);
+    };
+    el("quickChange").disabled = false;
     controls();
     mode(false);
     el("play").disabled = false;

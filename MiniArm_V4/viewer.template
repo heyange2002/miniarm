@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MiniArm V4 · 离线仿真</title>
+<title>MiniArm Final · 整机仿真</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192936;--gray:#596c7c;--edge:#dae2e8;--teal:#00766f;--red:#c92b38}
@@ -71,7 +71,7 @@ p{font-size:13px;color:var(--gray);margin-top:8px}
  header small{display:none}
 }
 @media(max-width:560px){
- header{justify-content:space-between;gap:3px;min-height:56px}
+ header{justify-content:space-between;gap:3px;min-height:56px;flex-wrap:wrap}
  nav button{padding:6px 9px;font-size:13px}
  strong{font-size:18px}
  .controls{gap:8px;padding:12px}
@@ -86,8 +86,8 @@ p{font-size:13px;color:var(--gray);margin-top:8px}
 </head>
 <body>
 <header>
-  <strong>MiniArm <span>V4</span></strong>
-  <nav><button class="active" id="grasp">桌面抓取</button><button id="sweep">肩部干涉检查</button></nav>
+  <strong>MiniArm <span>Final</span></strong>
+  <nav><button class="active" id="grasp">桌面抓取</button><button id="sweep">肩部干涉检查</button><button id="quickChange" disabled>腕端快拆</button></nav>
   <small id="engine"></small>
 </header>
 <main>

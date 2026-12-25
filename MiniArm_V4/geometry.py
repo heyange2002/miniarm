@@ -93,6 +93,9 @@ def part(i):
     else:
         group = "tool"
         v = (v - W) @ pitch(-62)
+        if i in (293, 294):
+            # Slide only the two nuts out over the 3.2 mm mounting ear.
+            v[(v[:, 0] < -20) & (v[:, 0] > -24), 0] -= 3.2
         if i in (290, 299, 301, 305, 307, 309, 311):
             group = "left"
             v -= [18, -16, -136]

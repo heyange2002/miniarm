@@ -62,7 +62,7 @@ $('apply').onclick=()=>{try{
 $('calSave').onclick=()=>{try{file('MiniArm-calibration.json',JSON.stringify({model,source:sim?'virtual':'draft',...draft()},null,2))}catch(e){say(e.message,true)}};
 const examples={
  V3S:"# 展示回转、肩肘联动、腕部和夹爪\nMOVE  18  10 -18 -12  12  0   2000\nMOVE  18  10 -18 -12  12 -7   1450\nWAIT  400\nMOVE -18   3 -12  -4 -10 -7   2800\nMOVE -18   3 -12  -4 -10  0   1450\nMOVE   0   0   0   0   0  0   1800\n",
- V4:"# V4 桌面取放姿态 · 关节插补\nMOVE 0 16 -19.9 -8 0 8 2600\nMOVE 0 24.5 -22.6 -13.9 0 8 2000\nMOVE 0 24.5 -22.6 -13.9 0 -0.9 1600\nWAIT 500\nMOVE 0 16 -19.9 -8 0 -0.9 2000\n"
+ V4:"# Final 桌面取放姿态 · 关节插补\nMOVE 0 16 -19.9 -8 0 8 2600\nMOVE 0 24.5 -22.6 -13.9 0 8 2000\nMOVE 0 24.5 -22.6 -13.9 0 -0.9 1600\nWAIT 500\nMOVE 0 16 -19.9 -8 0 -0.9 2000\n"
 };
 let model='V4',sample=examples.V4,replay=null,connecting=false,fenceAlarm='';
 Object.assign(texts,{FENCE_BODY:'安全围栏 · 本体干涉',FENCE_FLOOR:'安全围栏 · 桌面净空不足',FENCE_INVALID:'安全围栏 · 姿态无效'});
@@ -74,11 +74,16 @@ function writeFence(v){
  $('lookahead').value=v.ms;
  $('fenceError').textContent='';
 }
+$('quickChange').onclick=()=>{
+ if(model!=='V4'||!sim||job||runManual||connecting)return;
+ held.clear();
+ if(!twin.showChange())say('请等 Final 三维模型加载完成，并确认 WebGL 可用',true);
+};
 $('openFence').onclick=()=>{
  if(job||runManual||connecting||grant||pending)return;
  held.clear();
  writeFence(fence.settings(model));
- $('fenceModel').textContent=model+(sim?' · 仿真':' · 实机');
+ $('fenceModel').textContent=(model==='V4'?'Final':model)+(sim?' · 仿真':' · 实机');
  $('fenceNote').textContent=sim?'净空范围 0.5–20 mm，手动预测范围 50–500 ms。程序始终检查整段路径。设置按型号保存在当前浏览器，仅用于本地仿真。':'串口模式固定使用 V3S 默认保护参数。仿真设置不会写入开发板。';
  for(const el of fenceDialog.querySelectorAll('input'))el.disabled=!sim;
  $('defaultFence').hidden=$('saveFence').hidden=!sim;
@@ -206,7 +211,7 @@ function start(demo=false){
   job={replay:true,ms:0};
   replay=v4.frames[0];
   q=playbackPose(replay);cmd=q.slice();target=q.slice();
-  say('开始 V4 桌面抓取回放',false,false);paint();return;
+  say('开始 Final 桌面抓取回放',false,false);paint();return;
  }
  let v;try{v=demo?parse(sample,q):validate(true)}catch(e){if(e.fence)brake(e.message);else say(e.message,true);return}
  if(!v)return;if(!sim&&(demo||!confirm('这将驱动真实关节。已确认路径、无障碍并备好物理断电开关？')))return;
@@ -388,6 +393,8 @@ function plot(){
 }
 function paint(){
  let r=ready(),good=poseGood(),t=shown(),disabled=!can()||!!job,wait=!sim&&!r,live=!sim&&r;
+ $('quickChange').hidden=!sim||model!=='V4';
+ $('quickChange').disabled=connecting||!!job||runManual;
  $('openFence').disabled=connecting||!!job||runManual||grant||!!pending;
  $('model').disabled=!sim||connecting||!!job||runManual||locked;
  $('connect').disabled=connecting;
@@ -427,7 +434,7 @@ function paint(){
  }
  $('demo').textContent=job?'■　终止运行':model==='V4'?'▶　播放桌面抓取':'▶　运行仿真示例';$('demo').hidden=!sim;$('demo').disabled=locked||runManual||connecting;
  $('blank').disabled=$('code').disabled=$('import').disabled=$('example').disabled=!!job;$('run').disabled=disabled||runManual;$('cancel').disabled=!job;
- if(job?.replay)$('linestate').textContent='V4 桌面抓取回放中';
+ if(job?.replay)$('linestate').textContent='Final 桌面抓取回放中';
  else if(job){$('linestate').className='mint';$('linestate').textContent='执行第 '+job.arr[job.idx].line+' 行　·　'+(job.idx+1)+' / '+job.arr.length}
  if(activeTab===2){
   let a=sim?keys.map(k=>512*(Number(held.has(k[1]))-Number(held.has(k[0])))):r?rx.axis:Z();
@@ -455,10 +462,10 @@ $('dump').onclick=()=>{
  if(sub===2)file('MiniArm-log.csv','\uFEFF时间,类型,事件\n'+logs.map(l=>[l.stamp,l.bad?'WARN':'INFO',l.s].map(quote).join(',')).join('\n'));
  else file('MiniArm-trace.csv','\uFEFF时间,来源,J1,J2,J3,J4,J5,J6,T1,T2,T3,T4,T5,T6,Raw1,Raw2,Raw3,Raw4,Raw5,Raw6,V1,V2,V3,V4,V5,V6,Temp1,Temp2,Temp3,Temp4,Temp5,Temp6,Iraw1,Iraw2,Iraw3,Iraw4,Iraw5,Iraw6,Owner\n'+history.map(h=>[h.stamp,sim?'SIM':'STS',...h.q.map(round),...h.target.map(round),...h.extra].join(',')).join('\n'))
 };
-window.addEventListener('keydown',e=>{if(fenceDialog.open&&sim)return;if(e.key==='Escape'){stop();return}
+window.addEventListener('keydown',e=>{if(sim&&(fenceDialog.open||$('quickDialog').open))return;if(e.key==='Escape'){stop();return}
  let k=e.key.toUpperCase();if(!sim||activeTab!==2||job||locked||$('help').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(k===' '||keys.join('').includes(k)){e.preventDefault();held.add(k)}});
-window.addEventListener('keyup',e=>{held.delete(e.key.toUpperCase());if(activeTab===2&&sim&&!job&&!fenceDialog.open){resetTask()}});
+window.addEventListener('keyup',e=>{held.delete(e.key.toUpperCase());if(activeTab===2&&sim&&!job&&!fenceDialog.open&&!$('quickDialog').open){resetTask()}});
 function blurStop(){held.clear();if(grant||pending)stop();else if(sim&&activeTab===2&&!job)resetTask()}
 window.addEventListener('blur',blurStop);document.addEventListener('visibilitychange',()=>{if(document.hidden)blurStop()});window.addEventListener('pagehide',blurStop);
 say('Studio 已启动 · 本地运动学 / ESP32 未连接',false,false);readCfg();validate();paint();requestAnimationFrame(step);
